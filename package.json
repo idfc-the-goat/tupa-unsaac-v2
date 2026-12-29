@@ -1,0 +1,59 @@
+{
+  "name": "tupa-unsaac-v2",
+  "version": "2.0.0",
+  "description": "PLADDES v3.0 — API REST (Node.js + Express + MySQL) del TUPA de la UNSAAC",
+  "main": "src/server.js",
+  "directories": {
+    "doc": "docs",
+    "test": "tests"
+  },
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node --watch src/server.js",
+    "migrate": "node scripts/migrate.js",
+    "migrate:status": "node scripts/migrate.js --status",
+    "migrate:reset": "node scripts/migrate.js --reset",
+    "seed:build": "node database/tools/build-seed.js",
+    "build": "npm run build:css && npm run build:vendor",
+    "build:css": "tailwindcss -c tailwind.config.js -i src/css/tailwind.css -o public/css/app.css --minify",
+    "build:vendor": "node scripts/copiar-vendor.js",
+    "docs:postman": "node scripts/gen-postman.js",
+    "test": "jest --runInBand",
+    "test:cov": "jest --runInBand --coverage",
+    "test:unit": "jest --runInBand tests/unit",
+    "test:db": "jest --runInBand tests/db",
+    "start:prod": "node scripts/migrate.js && node scripts/crear-admin.js && node src/server.js",
+    "admin:crear": "node scripts/crear-admin.js",
+    "db:diccionario": "node scripts/gen-diccionario.js"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "bcryptjs": "^3.0.3",
+    "cors": "^2.8.6",
+    "dotenv": "^18.0.10",
+    "express": "^5.3.0",
+    "express-rate-limit": "^8.7.6",
+    "helmet": "^9.0.0",
+    "image-size": "^2.3.0",
+    "jsonwebtoken": "^9.0.3",
+    "morgan": "^1.12.1",
+    "multer": "^2.5.0",
+    "mysql2": "^3.26.6",
+    "nodemailer": "^10.6.6",
+    "qrcode": "^1.5.4",
+    "swagger-ui-express": "^5.0.1",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "chart.js": "^4.4.1",
+    "jest": "^30.5.2",
+    "supertest": "^7.3.2",
+    "tailwindcss": "^3.4.17"
+  },
+  "private": true,
+  "engines": {
+    "node": ">=20"
+  }
+}

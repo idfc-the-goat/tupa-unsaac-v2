@@ -1,0 +1,2705 @@
+{
+  "info": {
+    "name": "PLADDES v3.0 — API TUPA UNSAAC",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:3000/api/v1"
+    },
+    {
+      "key": "token",
+      "value": ""
+    },
+    {
+      "key": "nro",
+      "value": "26089104"
+    },
+    {
+      "key": "codigo",
+      "value": "SE510073ED"
+    },
+    {
+      "key": "clave",
+      "value": "r2"
+    },
+    {
+      "key": "id",
+      "value": "1"
+    },
+    {
+      "key": "fecha",
+      "value": "2026-12-31"
+    },
+    {
+      "key": "identificador",
+      "value": "231453"
+    }
+  ],
+  "item": [
+    {
+      "name": "Sistema",
+      "item": [
+        {
+          "name": "GET /health — Estado del servicio y de la base de datos",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/health",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "health"
+              ],
+              "query": []
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Autenticación",
+      "item": [
+        {
+          "name": "POST /auth/login — Inicia sesión y devuelve un JWT",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/auth/login",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "auth",
+                "login"
+              ],
+              "query": []
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"codigo\": \"231453\",\n  \"password\": \"unsaac2026\"\n}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const j = pm.response.json(); if (j.token) pm.collectionVariables.set(\"token\", j.token);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "POST /auth/demo — Sesión demo sin contraseña (solo si ALLOW_DEMO_LOGIN=true)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/auth/demo",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "auth",
+                "demo"
+              ],
+              "query": []
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"rol\": \"SOLICITANTE\",\n  \"codigo\": \"231453\"\n}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const j = pm.response.json(); if (j.token) pm.collectionVariables.set(\"token\", j.token);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "GET /auth/me — Perfil de la sesión",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/auth/me",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "auth",
+                "me"
+              ],
+              "query": []
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Procedimientos TUPA",
+      "item": [
+        {
+          "name": "GET /procedimientos — Catálogo y buscador inteligente (RF-01)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/procedimientos",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "procedimientos"
+              ],
+              "query": [
+                {
+                  "key": "q",
+                  "value": "",
+                  "description": "Palabras clave (sin tildes)",
+                  "disabled": true
+                },
+                {
+                  "key": "seccion",
+                  "value": "",
+                  "description": "PA | SE",
+                  "disabled": true
+                },
+                {
+                  "key": "calificacion",
+                  "value": "",
+                  "description": "Automática | SAP | SAN",
+                  "disabled": true
+                },
+                {
+                  "key": "tipoUsuario",
+                  "value": "",
+                  "description": "ESTUDIANTE | EGRESADO | DOCENTE | ADMINISTRATIVO | EXTERNO",
+                  "disabled": true
+                },
+                {
+                  "key": "gratuito",
+                  "value": "",
+                  "description": "true | false",
+                  "disabled": true
+                },
+                {
+                  "key": "dependenciaId",
+                  "value": "",
+                  "description": "Id de dependencia",
+                  "disabled": true
+                },
+                {
+                  "key": "page",
+                  "value": "",
+                  "description": "Página",
+                  "disabled": true
+                },
+                {
+                  "key": "limit",
+                  "value": "",
+                  "description": "Tamaño",
+                  "disabled": true
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "GET /procedimientos/sugerencias — Sugerencias predictivas (máx. 8)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/procedimientos/sugerencias",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "procedimientos",
+                "sugerencias"
+              ],
+              "query": [
+                {
+                  "key": "q",
+                  "value": "",
+                  "description": "Texto parcial",
+                  "disabled": true
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "GET /procedimientos/{codigo} — Ficha de un procedimiento",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/procedimientos/{{codigo}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "procedimientos",
+                "{{codigo}}"
+              ],
+              "query": []
+            }
+          }
+        },
+        {
+          "name": "POST /procedimientos — Crea un procedimiento con sus requisitos",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/procedimientos",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "procedimientos"
+              ],
+              "query": []
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"codigo\": \"SE5100AB12\",\n  \"pagina\": \"Pág. 150\",\n  \"nombre\": \"Constancia de ejemplo\",\n  \"descripcion\": \"Descripción del procedimiento del TUPA\",\n  \"tipoTasa\": \"fixed\",\n  \"tasaBase\": 15,\n  \"plazoDias\": 3,\n  \"calificacion\": \"Automática\",\n  \"presentaEn\": \"UTD - Unidad de Trámite Documentario\",\n  \"presentaDepId\": 1,\n  \"apruebaEn\": \"Decanato de la Facultad\",\n  \"apruebaModo\": \"DECANATO\",\n  \"tiposUsuario\": [\n    \"ESTUDIANTE\"\n  ],\n  \"requisitos\": [\n    {\n      \"nombre\": \"1. Solicitud dirigida al Rector (FUT)\",\n      \"tipo\": \"fut\"\n    },\n    {\n      \"nombre\": \"2. Comprobante de pago\",\n      \"tipo\": \"payment\"\n    }\n  ]\n}"
+            }
+          }
+        },
+        {
+          "name": "PUT /procedimientos/{codigo} — Actualiza un procedimiento",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/procedimientos/{{codigo}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "procedimientos",
+                "{{codigo}}"
+              ],
+              "query": []
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"codigo\": \"SE5100AB12\",\n  \"pagina\": \"Pág. 150\",\n  \"nombre\": \"Constancia de ejemplo\",\n  \"descripcion\": \"Descripción del procedimiento del TUPA\",\n  \"tipoTasa\": \"fixed\",\n  \"tasaBase\": 15,\n  \"plazoDias\": 3,\n  \"calificacion\": \"Automática\",\n  \"presentaEn\": \"UTD - Unidad de Trámite Documentario\",\n  \"presentaDepId\": 1,\n  \"apruebaEn\": \"Decanato de la Facultad\",\n  \"apruebaModo\": \"DECANATO\",\n  \"tiposUsuario\": [\n    \"ESTUDIANTE\"\n  ],\n  \"requisitos\": [\n    {\n      \"nombre\": \"1. Solicitud dirigida al Rector (FUT)\",\n      \"tipo\": \"fut\"\n    },\n    {\n      \"nombre\": \"2. Comprobante de pago\",\n      \"tipo\": \"payment\"\n    }\n  ]\n}"
+            }
+          }
+        },
+        {
+          "name": "DELETE /procedimientos/{codigo} — Desactiva un procedimiento",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/procedimientos/{{codigo}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "procedimientos",
+                "{{codigo}}"
+              ],
+              "query": []
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "GET /procedimientos/{codigo}/requisitos — Requisitos del procedimiento",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/procedimientos/{{codigo}}/requisitos",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "procedimientos",
+                "{{codigo}}",
+                "requisitos"
+              ],
+              "query": []
+            }
+          }
+        },
+        {
+          "name": "POST /procedimientos/{codigo}/requisitos — Agrega un requisito",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/procedimientos/{{codigo}}/requisitos",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "procedimientos",
+                "{{codigo}}",
+                "requisitos"
+              ],
+              "query": []
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nombre\": \"3. Copia simple del DNI\",\n  \"tipo\": \"file\"\n}"
+            }
+          }
+        },
+        {
+          "name": "PUT /procedimientos/{codigo}/requisitos/{clave} — Actualiza un requisito",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/procedimientos/{{codigo}}/requisitos/{{clave}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "procedimientos",
+                "{{codigo}}",
+                "requisitos",
+                "{{clave}}"
+              ],
+              "query": []
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nombre\": \"3. Copia simple del DNI\",\n  \"tipo\": \"file\"\n}"
+            }
+          }
+        },
+        {
+          "name": "DELETE /procedimientos/{codigo}/requisitos/{clave} — Elimina un requisito",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/procedimientos/{{codigo}}/requisitos/{{clave}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "procedimientos",
+                "{{codigo}}",
+                "requisitos",
+                "{{clave}}"
+              ],
+              "query": []
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Facultades",
+      "item": [
+        {
+          "name": "GET /facultades — Lista facultades (paginada)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/facultades",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "facultades"
+              ],
+              "query": [
+                {
+                  "key": "page",
+                  "value": "",
+                  "description": "Página (1..)",
+                  "disabled": true
+                },
+                {
+                  "key": "limit",
+                  "value": "",
+                  "description": "Tamaño (1..200)",
+                  "disabled": true
+                },
+                {
+                  "key": "q",
+                  "value": "",
+                  "description": "Texto de búsqueda",
+                  "disabled": true
+                },
+                {
+                  "key": "sort",
+                  "value": "",
+                  "description": "Campo de orden",
+                  "disabled": true
+                },
+                {
+                  "key": "order",
+                  "value": "",
+                  "description": "asc | desc",
+                  "disabled": true
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "GET /facultades/{id} — Obtiene un registro de facultades",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/facultades/{{id}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "facultades",
+                "{{id}}"
+              ],
+              "query": []
+            }
+          }
+        },
+        {
+          "name": "POST /facultades — Crea en facultades (valida calidad de datos RNF-02)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/facultades",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "facultades"
+              ],
+              "query": []
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nombre\": \"Facultad de Ciencias de ejemplo\",\n  \"sigla\": \"FCE\"\n}"
+            }
+          }
+        },
+        {
+          "name": "PUT /facultades/{id} — Actualiza en facultades",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/facultades/{{id}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "facultades",
+                "{{id}}"
+              ],
+              "query": []
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nombre\": \"Facultad de Ciencias de ejemplo\",\n  \"sigla\": \"FCE\"\n}"
+            }
+          }
+        },
+        {
+          "name": "DELETE /facultades/{id} — Elimina (lógico) en facultades",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/facultades/{{id}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "facultades",
+                "{{id}}"
+              ],
+              "query": []
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Escuelas",
+      "item": [
+        {
+          "name": "GET /escuelas — Lista escuelas (paginada)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/escuelas",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "escuelas"
+              ],
+              "query": [
+                {
+                  "key": "page",
+                  "value": "",
+                  "description": "Página (1..)",
+                  "disabled": true
+                },
+                {
+                  "key": "limit",
+                  "value": "",
+                  "description": "Tamaño (1..200)",
+                  "disabled": true
+                },
+                {
+                  "key": "q",
+                  "value": "",
+                  "description": "Texto de búsqueda",
+                  "disabled": true
+                },
+                {
+                  "key": "sort",
+                  "value": "",
+                  "description": "Campo de orden",
+                  "disabled": true
+                },
+                {
+                  "key": "order",
+                  "value": "",
+                  "description": "asc | desc",
+                  "disabled": true
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "GET /escuelas/{id} — Obtiene un registro de escuelas",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/escuelas/{{id}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "escuelas",
+                "{{id}}"
+              ],
+              "query": []
+            }
+          }
+        },
+        {
+          "name": "POST /escuelas — Crea en escuelas (valida calidad de datos RNF-02)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/escuelas",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "escuelas"
+              ],
+              "query": []
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"facultadId\": 1,\n  \"nombre\": \"Ingeniería de ejemplo\"\n}"
+            }
+          }
+        },
+        {
+          "name": "PUT /escuelas/{id} — Actualiza en escuelas",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/escuelas/{{id}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "escuelas",
+                "{{id}}"
+              ],
+              "query": []
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"facultadId\": 1,\n  \"nombre\": \"Ingeniería de ejemplo\"\n}"
+            }
+          }
+        },
+        {
+          "name": "DELETE /escuelas/{id} — Elimina (lógico) en escuelas",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/escuelas/{{id}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "escuelas",
+                "{{id}}"
+              ],
+              "query": []
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Dependencias",
+      "item": [
+        {
+          "name": "GET /dependencias — Lista dependencias (paginada)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/dependencias",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "dependencias"
+              ],
+              "query": [
+                {
+                  "key": "page",
+                  "value": "",
+                  "description": "Página (1..)",
+                  "disabled": true
+                },
+                {
+                  "key": "limit",
+                  "value": "",
+                  "description": "Tamaño (1..200)",
+                  "disabled": true
+                },
+                {
+                  "key": "q",
+                  "value": "",
+                  "description": "Texto de búsqueda",
+                  "disabled": true
+                },
+                {
+                  "key": "sort",
+                  "value": "",
+                  "description": "Campo de orden",
+                  "disabled": true
+                },
+                {
+                  "key": "order",
+                  "value": "",
+                  "description": "asc | desc",
+                  "disabled": true
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "GET /dependencias/{id} — Obtiene un registro de dependencias",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/dependencias/{{id}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "dependencias",
+                "{{id}}"
+              ],
+              "query": []
+            }
+          }
+        },
+        {
+          "name": "POST /dependencias — Crea en dependencias (valida calidad de datos RNF-02)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/dependencias",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "dependencias"
+              ],
+              "query": []
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nombre\": \"Oficina de Cotizaciones\",\n  \"sigla\": \"COT\",\n  \"tipo\": \"OFICINA\"\n}"
+            }
+          }
+        },
+        {
+          "name": "PUT /dependencias/{id} — Actualiza en dependencias",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/dependencias/{{id}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "dependencias",
+                "{{id}}"
+              ],
+              "query": []
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nombre\": \"Oficina de Cotizaciones\",\n  \"sigla\": \"COT\",\n  \"tipo\": \"OFICINA\"\n}"
+            }
+          }
+        },
+        {
+          "name": "DELETE /dependencias/{id} — Elimina (lógico) en dependencias",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/dependencias/{{id}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "dependencias",
+                "{{id}}"
+              ],
+              "query": []
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Sedes",
+      "item": [
+        {
+          "name": "GET /sedes — Lista sedes (paginada)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/sedes",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "sedes"
+              ],
+              "query": [
+                {
+                  "key": "page",
+                  "value": "",
+                  "description": "Página (1..)",
+                  "disabled": true
+                },
+                {
+                  "key": "limit",
+                  "value": "",
+                  "description": "Tamaño (1..200)",
+                  "disabled": true
+                },
+                {
+                  "key": "q",
+                  "value": "",
+                  "description": "Texto de búsqueda",
+                  "disabled": true
+                },
+                {
+                  "key": "sort",
+                  "value": "",
+                  "description": "Campo de orden",
+                  "disabled": true
+                },
+                {
+                  "key": "order",
+                  "value": "",
+                  "description": "asc | desc",
+                  "disabled": true
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "GET /sedes/{id} — Obtiene un registro de sedes",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/sedes/{{id}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "sedes",
+                "{{id}}"
+              ],
+              "query": []
+            }
+          }
+        },
+        {
+          "name": "POST /sedes — Crea en sedes (valida calidad de datos RNF-02)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/sedes",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "sedes"
+              ],
+              "query": []
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nombre\": \"Filial La Convención\"\n}"
+            }
+          }
+        },
+        {
+          "name": "PUT /sedes/{id} — Actualiza en sedes",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/sedes/{{id}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "sedes",
+                "{{id}}"
+              ],
+              "query": []
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nombre\": \"Filial La Convención\"\n}"
+            }
+          }
+        },
+        {
+          "name": "DELETE /sedes/{id} — Elimina (lógico) en sedes",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/sedes/{{id}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "sedes",
+                "{{id}}"
+              ],
+              "query": []
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Feriados",
+      "item": [
+        {
+          "name": "GET /feriados — Lista de feriados (afectan el cálculo de plazos)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/feriados",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "feriados"
+              ],
+              "query": [
+                {
+                  "key": "page",
+                  "value": "",
+                  "description": "Página (1..)",
+                  "disabled": true
+                },
+                {
+                  "key": "limit",
+                  "value": "",
+                  "description": "Tamaño (1..200)",
+                  "disabled": true
+                },
+                {
+                  "key": "q",
+                  "value": "",
+                  "description": "Texto de búsqueda",
+                  "disabled": true
+                },
+                {
+                  "key": "sort",
+                  "value": "",
+                  "description": "Campo de orden",
+                  "disabled": true
+                },
+                {
+                  "key": "order",
+                  "value": "",
+                  "description": "asc | desc",
+                  "disabled": true
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "PUT /feriados/{fecha} — Crea o actualiza un feriado",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/feriados/{{fecha}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "feriados",
+                "{{fecha}}"
+              ],
+              "query": []
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"descripcion\": \"Feriado regional\"\n}"
+            }
+          }
+        },
+        {
+          "name": "DELETE /feriados/{fecha} — Elimina un feriado",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/feriados/{{fecha}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "feriados",
+                "{{fecha}}"
+              ],
+              "query": []
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Catálogos",
+      "item": [
+        {
+          "name": "GET /tipos-documento — Tipos de documento de identidad",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/tipos-documento",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "tipos-documento"
+              ],
+              "query": []
+            }
+          }
+        },
+        {
+          "name": "GET /periodos-academicos — Periodos académicos",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/periodos-academicos",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "periodos-academicos"
+              ],
+              "query": []
+            }
+          }
+        },
+        {
+          "name": "GET /solicitantes/{identificador} — Autocompleta datos por código o DNI (RF-02)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/solicitantes/{{identificador}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "solicitantes",
+                "{{identificador}}"
+              ],
+              "query": []
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Usuarios",
+      "item": [
+        {
+          "name": "GET /usuarios — Lista de usuarios",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/usuarios",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "usuarios"
+              ],
+              "query": [
+                {
+                  "key": "page",
+                  "value": "",
+                  "description": "Página (1..)",
+                  "disabled": true
+                },
+                {
+                  "key": "limit",
+                  "value": "",
+                  "description": "Tamaño (1..200)",
+                  "disabled": true
+                },
+                {
+                  "key": "q",
+                  "value": "",
+                  "description": "Texto de búsqueda",
+                  "disabled": true
+                },
+                {
+                  "key": "sort",
+                  "value": "",
+                  "description": "Campo de orden",
+                  "disabled": true
+                },
+                {
+                  "key": "order",
+                  "value": "",
+                  "description": "asc | desc",
+                  "disabled": true
+                },
+                {
+                  "key": "rol",
+                  "value": "",
+                  "description": "SOLICITANTE | OPERADOR | ADMIN",
+                  "disabled": true
+                }
+              ]
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "GET /usuarios/{id} — Obtiene un usuario",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/usuarios/{{id}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "usuarios",
+                "{{id}}"
+              ],
+              "query": []
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "POST /usuarios — Crea un usuario",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/usuarios",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "usuarios"
+              ],
+              "query": []
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"codigo\": \"240001\",\n  \"nombres\": \"APELLIDOS NOMBRES\",\n  \"correo\": \"240001@unsaac.edu.pe\",\n  \"rol\": \"SOLICITANTE\",\n  \"tipoUsuario\": \"ESTUDIANTE\",\n  \"facultadId\": 1,\n  \"escuelaId\": 1,\n  \"password\": \"ClaveSegura123\"\n}"
+            }
+          }
+        },
+        {
+          "name": "PUT /usuarios/{id} — Actualiza un usuario",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/usuarios/{{id}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "usuarios",
+                "{{id}}"
+              ],
+              "query": []
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"codigo\": \"240001\",\n  \"nombres\": \"APELLIDOS NOMBRES\",\n  \"correo\": \"240001@unsaac.edu.pe\",\n  \"rol\": \"SOLICITANTE\",\n  \"tipoUsuario\": \"ESTUDIANTE\"\n}"
+            }
+          }
+        },
+        {
+          "name": "DELETE /usuarios/{id} — Desactiva un usuario",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/usuarios/{{id}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "usuarios",
+                "{{id}}"
+              ],
+              "query": []
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Expedientes",
+      "item": [
+        {
+          "name": "GET /expedientes — Mis trámites con búsqueda flexible (RF-05)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/expedientes",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "expedientes"
+              ],
+              "query": [
+                {
+                  "key": "q",
+                  "value": "",
+                  "description": "Palabra clave del asunto/trámite",
+                  "disabled": true
+                },
+                {
+                  "key": "estado",
+                  "value": "",
+                  "description": "EN EVALUACIÓN | OBSERVADO | EMITIDO | PLAZO VENCIDO",
+                  "disabled": true
+                },
+                {
+                  "key": "desde",
+                  "value": "",
+                  "description": "YYYY-MM-DD",
+                  "disabled": true
+                },
+                {
+                  "key": "hasta",
+                  "value": "",
+                  "description": "YYYY-MM-DD",
+                  "disabled": true
+                },
+                {
+                  "key": "codigoTupa",
+                  "value": "",
+                  "description": "Código TUPA",
+                  "disabled": true
+                },
+                {
+                  "key": "page",
+                  "value": "",
+                  "description": "Página",
+                  "disabled": true
+                },
+                {
+                  "key": "limit",
+                  "value": "",
+                  "description": "Tamaño",
+                  "disabled": true
+                }
+              ]
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "POST /expedientes — Registra un expediente (multipart: un archivo por requisito `req_<clave>`) (RF-03/04)",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/expedientes",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "expedientes"
+              ],
+              "query": []
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "procedimiento",
+                  "value": "SE510073ED",
+                  "type": "text"
+                },
+                {
+                  "key": "asunto",
+                  "value": "SOLICITO CONSTANCIA DE TERCIO SUPERIOR",
+                  "type": "text"
+                },
+                {
+                  "key": "sede",
+                  "value": "Ciudad Universitaria - Cusco",
+                  "type": "text"
+                },
+                {
+                  "key": "reciboNumero",
+                  "value": "REC-2026-88420",
+                  "type": "text"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "GET /expedientes/{nro} — Detalle: línea de tiempo, requisitos, semáforo de plazo",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/expedientes/{{nro}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "expedientes",
+                "{{nro}}"
+              ],
+              "query": []
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "GET /expedientes/{nro}/cargo — Cargo de recepción imprimible con QR",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/expedientes/{{nro}}/cargo",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "expedientes",
+                "{{nro}}",
+                "cargo"
+              ],
+              "query": []
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "GET /expedientes/{nro}/requisitos/{clave}/archivo — Visor documental: archivo vigente del requisito",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/expedientes/{{nro}}/requisitos/{{clave}}/archivo",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "expedientes",
+                "{{nro}}",
+                "requisitos",
+                "{{clave}}",
+                "archivo"
+              ],
+              "query": []
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "POST /expedientes/{nro}/subsanar — Subsana el requisito observado (multipart: campo `archivo`) (RF-06)",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/expedientes/{{nro}}/subsanar",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "expedientes",
+                "{{nro}}",
+                "subsanar"
+              ],
+              "query": []
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "clave",
+                  "value": "r2",
+                  "type": "text"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "POST /expedientes/{nro}/recursos — Presenta reconsideración/apelación",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/expedientes/{{nro}}/recursos",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "expedientes",
+                "{{nro}}",
+                "recursos"
+              ],
+              "query": []
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"tipo\": \"PA5100D04B — Recurso de Reconsideración\",\n  \"fundamento\": \"Presento nueva prueba documental que acredita lo solicitado.\"\n}"
+            }
+          }
+        },
+        {
+          "name": "GET /verificar/{nro} — Verificación pública del cargo QR (requiere ?t=token)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/verificar/{{nro}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "verificar",
+                "{{nro}}"
+              ],
+              "query": [
+                {
+                  "key": "t",
+                  "value": "",
+                  "description": "Token del QR",
+                  "disabled": true
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Acciones de oficina",
+      "item": [
+        {
+          "name": "POST /expedientes/{nro}/observar — Observa el expediente (pausa el plazo)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/expedientes/{{nro}}/observar",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "expedientes",
+                "{{nro}}",
+                "observar"
+              ],
+              "query": []
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"observacion\": \"La constancia de pago no es legible.\",\n  \"requisitoClave\": \"r3\"\n}"
+            }
+          }
+        },
+        {
+          "name": "POST /expedientes/{nro}/requisitos/{clave}/validar — Valida un requisito",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/expedientes/{{nro}}/requisitos/{{clave}}/validar",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "expedientes",
+                "{{nro}}",
+                "requisitos",
+                "{{clave}}",
+                "validar"
+              ],
+              "query": []
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "POST /expedientes/{nro}/derivar — Deriva a otra dependencia",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/expedientes/{{nro}}/derivar",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "expedientes",
+                "{{nro}}",
+                "derivar"
+              ],
+              "query": []
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"dependenciaId\": 8,\n  \"comentario\": \"Para emisión\"\n}"
+            }
+          }
+        },
+        {
+          "name": "POST /expedientes/{nro}/aprobar — Emite la resolución/constancia",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/expedientes/{{nro}}/aprobar",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "expedientes",
+                "{{nro}}",
+                "aprobar"
+              ],
+              "query": []
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"comentario\": \"Conforme.\",\n  \"validarPendientes\": true\n}"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Pagos",
+      "item": [
+        {
+          "name": "POST /recibos/verificacion — Verifica un recibo de Caja (RF-04)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/recibos/verificacion",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "recibos",
+                "verificacion"
+              ],
+              "query": []
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"reciboNumero\": \"REC-2026-88420\",\n  \"procedimiento\": \"SE510073ED\",\n  \"cantidad\": 1\n}"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Bandeja de oficinas",
+      "item": [
+        {
+          "name": "GET /bandeja — Bandeja priorizada por vencimiento + KPIs (RF-08)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/bandeja",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "bandeja"
+              ],
+              "query": [
+                {
+                  "key": "oficina",
+                  "value": "",
+                  "description": "Filtro por oficina",
+                  "disabled": true
+                },
+                {
+                  "key": "estado",
+                  "value": "",
+                  "description": "Estado",
+                  "disabled": true
+                },
+                {
+                  "key": "semaforo",
+                  "value": "",
+                  "description": "EN_PLAZO | POR_VENCER | VENCIDO | PAUSADO | ATENDIDO",
+                  "disabled": true
+                },
+                {
+                  "key": "q",
+                  "value": "",
+                  "description": "Texto",
+                  "disabled": true
+                },
+                {
+                  "key": "page",
+                  "value": "",
+                  "description": "Página",
+                  "disabled": true
+                },
+                {
+                  "key": "limit",
+                  "value": "",
+                  "description": "Tamaño",
+                  "disabled": true
+                }
+              ]
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Notificaciones",
+      "item": [
+        {
+          "name": "GET /notificaciones — Mis notificaciones (RF-07)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/notificaciones",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "notificaciones"
+              ],
+              "query": [
+                {
+                  "key": "soloNoLeidas",
+                  "value": "",
+                  "description": "true | false",
+                  "disabled": true
+                },
+                {
+                  "key": "limit",
+                  "value": "",
+                  "description": "Tamaño",
+                  "disabled": true
+                }
+              ]
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "POST /notificaciones/leer-todas — Marca todas como leídas",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/notificaciones/leer-todas",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "notificaciones",
+                "leer-todas"
+              ],
+              "query": []
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "PATCH /notificaciones/{id}/leer — Marca una como leída",
+          "request": {
+            "method": "PATCH",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/notificaciones/{{id}}/leer",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "notificaciones",
+                "{{id}}",
+                "leer"
+              ],
+              "query": []
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Reportes",
+      "item": [
+        {
+          "name": "GET /reportes/resumen — Reporte resumen (JSON o CSV) (RF-09)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/reportes/resumen",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "reportes",
+                "resumen"
+              ],
+              "query": [
+                {
+                  "key": "desde",
+                  "value": "",
+                  "description": "Fecha inicial YYYY-MM-DD",
+                  "disabled": true
+                },
+                {
+                  "key": "hasta",
+                  "value": "",
+                  "description": "Fecha final YYYY-MM-DD",
+                  "disabled": true
+                },
+                {
+                  "key": "formato",
+                  "value": "",
+                  "description": "json | csv (exportable)",
+                  "disabled": true
+                }
+              ]
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "GET /reportes/por-dependencia — Reporte por-dependencia (JSON o CSV) (RF-09)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/reportes/por-dependencia",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "reportes",
+                "por-dependencia"
+              ],
+              "query": [
+                {
+                  "key": "desde",
+                  "value": "",
+                  "description": "Fecha inicial YYYY-MM-DD",
+                  "disabled": true
+                },
+                {
+                  "key": "hasta",
+                  "value": "",
+                  "description": "Fecha final YYYY-MM-DD",
+                  "disabled": true
+                },
+                {
+                  "key": "formato",
+                  "value": "",
+                  "description": "json | csv (exportable)",
+                  "disabled": true
+                }
+              ]
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "GET /reportes/por-facultad — Reporte por-facultad (JSON o CSV) (RF-09)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/reportes/por-facultad",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "reportes",
+                "por-facultad"
+              ],
+              "query": [
+                {
+                  "key": "desde",
+                  "value": "",
+                  "description": "Fecha inicial YYYY-MM-DD",
+                  "disabled": true
+                },
+                {
+                  "key": "hasta",
+                  "value": "",
+                  "description": "Fecha final YYYY-MM-DD",
+                  "disabled": true
+                },
+                {
+                  "key": "formato",
+                  "value": "",
+                  "description": "json | csv (exportable)",
+                  "disabled": true
+                }
+              ]
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "GET /reportes/por-procedimiento — Reporte por-procedimiento (JSON o CSV) (RF-09)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/reportes/por-procedimiento",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "reportes",
+                "por-procedimiento"
+              ],
+              "query": [
+                {
+                  "key": "desde",
+                  "value": "",
+                  "description": "Fecha inicial YYYY-MM-DD",
+                  "disabled": true
+                },
+                {
+                  "key": "hasta",
+                  "value": "",
+                  "description": "Fecha final YYYY-MM-DD",
+                  "disabled": true
+                },
+                {
+                  "key": "formato",
+                  "value": "",
+                  "description": "json | csv (exportable)",
+                  "disabled": true
+                }
+              ]
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "GET /reportes/por-periodo — Reporte por-periodo (JSON o CSV) (RF-09)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/reportes/por-periodo",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "reportes",
+                "por-periodo"
+              ],
+              "query": [
+                {
+                  "key": "desde",
+                  "value": "",
+                  "description": "Fecha inicial YYYY-MM-DD",
+                  "disabled": true
+                },
+                {
+                  "key": "hasta",
+                  "value": "",
+                  "description": "Fecha final YYYY-MM-DD",
+                  "disabled": true
+                },
+                {
+                  "key": "formato",
+                  "value": "",
+                  "description": "json | csv (exportable)",
+                  "disabled": true
+                }
+              ]
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "GET /reportes/cuellos-botella — Reporte cuellos-botella (JSON o CSV) (RF-09)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/reportes/cuellos-botella",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "reportes",
+                "cuellos-botella"
+              ],
+              "query": [
+                {
+                  "key": "desde",
+                  "value": "",
+                  "description": "Fecha inicial YYYY-MM-DD",
+                  "disabled": true
+                },
+                {
+                  "key": "hasta",
+                  "value": "",
+                  "description": "Fecha final YYYY-MM-DD",
+                  "disabled": true
+                },
+                {
+                  "key": "formato",
+                  "value": "",
+                  "description": "json | csv (exportable)",
+                  "disabled": true
+                }
+              ]
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Auditoría",
+      "item": [
+        {
+          "name": "GET /auditoria — Consulta la bitácora inmutable (RNF-03)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/auditoria",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "auditoria"
+              ],
+              "query": [
+                {
+                  "key": "entidad",
+                  "value": "",
+                  "description": "p. ej. expediente",
+                  "disabled": true
+                },
+                {
+                  "key": "entidadId",
+                  "value": "",
+                  "description": "p. ej. 26089105",
+                  "disabled": true
+                },
+                {
+                  "key": "usuario",
+                  "value": "",
+                  "description": "Código de usuario",
+                  "disabled": true
+                },
+                {
+                  "key": "accion",
+                  "value": "",
+                  "description": "p. ej. EXPEDIENTE_CREADO",
+                  "disabled": true
+                },
+                {
+                  "key": "limit",
+                  "value": "",
+                  "description": "Tamaño",
+                  "disabled": true
+                }
+              ]
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "GET /auditoria/verificar — Verifica la cadena de hashes",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/auditoria/verificar",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "auditoria",
+                "verificar"
+              ],
+              "query": []
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Administración",
+      "item": [
+        {
+          "name": "GET /admin/correos — Cola de correos",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/admin/correos",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "admin",
+                "correos"
+              ],
+              "query": []
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "POST /admin/jobs/plazos — Ejecuta ahora la revisión de plazos TUPA",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/admin/jobs/plazos",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "admin",
+                "jobs",
+                "plazos"
+              ],
+              "query": []
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

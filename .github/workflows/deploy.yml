@@ -1,0 +1,21 @@
+name: Deploy
+# Despliegue continuo: solo se ejecuta si el CI de la rama main terminó en verde.
+on:
+  workflow_run:
+    workflows: [CI]
+    types: [completed]
+    branches: [main]
+
+jobs:
+  deploy:
+    if: ${{ github.event.workflow_run.conclusion == 'success' }}
+    runs-on: ubuntu-latest
+    steps:
+      # Opción A (Render u otro con "deploy hook"): define el secreto DEPLOY_HOOK_URL en GitHub.
+      # Opción B (Railway): conecta el repo en Railway y activa "Wait for CI"; este paso se omite.
+      - name: Disparar despliegue
+        env:
+          DEPLOY_HOOK_URL: ${{ secrets.DEPLOY_HOOK_URL }}
+        run: |
+          if [ -z "$DEPLOY_HOOK_URL" ]; then echo "Sin DEPLOY_HOOK_URL: el proveedor despliega por su cuenta."; exit 0; fi
+          curl -fsS -X POST "$DEPLOY_HOOK_URL"

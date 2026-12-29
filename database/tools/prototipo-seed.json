@@ -1,0 +1,464 @@
+{
+  "procedimientos": [
+    {
+      "code": "SE510073ED",
+      "section": "SE",
+      "page": "Pág. 120",
+      "name": "Constancia de Tercio, Quinto y Décimo Superior",
+      "desc": "Deja constancia oficial del orden de mérito basado en el promedio aritmético del semestre académico concluido.",
+      "feeType": "fixed",
+      "baseFee": 15,
+      "unitLabel": "Pago único",
+      "plazoDays": 3,
+      "calificacion": "Automática",
+      "presentaEn": "UTD - Unidad de Trámite Documentario",
+      "apruebaEn": "Decanato de la Facultad",
+      "apelacionEn": "Consejo Universitario",
+      "conditionalNote": "Verificación automática: El requisito 2 (Informe del Centro de Cómputo del Cuadro de Promedio Aritmético) se solicita internamente con un clic.",
+      "requirements": [
+        {
+          "id": "r1",
+          "name": "1. Solicitud dirigida al Rector (FUT autogenerado)",
+          "type": "fut"
+        },
+        {
+          "id": "r2",
+          "name": "2. Informe del Centro de Cómputo del Cuadro de Promedio Aritmético",
+          "type": "internal"
+        },
+        {
+          "id": "r3",
+          "name": "3. Comprobante de pago por derecho de constancia (S/ 15.00)",
+          "type": "payment"
+        }
+      ]
+    },
+    {
+      "code": "PA51003F07",
+      "section": "PA",
+      "page": "Pág. 37",
+      "name": "Calificación de Expediente para Optar el Grado Académico de Bachiller y Rotulado de Diploma",
+      "desc": "Procedimiento mediante el cual el egresado solicita ser declarado Apto para optar al Grado Académico de Bachiller.",
+      "feeType": "fixed",
+      "baseFee": 415,
+      "unitLabel": "Derecho de bachillerato y rotulado",
+      "plazoDays": 20,
+      "calificacion": "SAN",
+      "presentaEn": "UTD / Secretaría de Filial",
+      "apruebaEn": "Decanato de la Facultad",
+      "apelacionEn": "Consejo Universitario (Plazo: 15 días hábiles)",
+      "conditionalNote": "Nota normativa TUPA: Haber cumplido con el número de créditos exigido en el Plan Curricular. Calificación: Evaluación previa con Silencio Administrativo Negativo (20 días hábiles).",
+      "requirements": [
+        {
+          "id": "r1",
+          "name": "1. Solicitud dirigida al Rector (FUT autogenerado)",
+          "type": "fut"
+        },
+        {
+          "id": "r2",
+          "name": "2. Copia simple de Certificado de Idioma Extranjero y de Computación Básica",
+          "type": "file"
+        },
+        {
+          "id": "r3",
+          "name": "3. Ficha de Seguimiento Académico con conformidad de créditos",
+          "type": "internal"
+        },
+        {
+          "id": "r4",
+          "name": "4. Declaración Jurada de homologación o convalidación (de ser el caso)",
+          "type": "fut"
+        },
+        {
+          "id": "r5",
+          "name": "5. Fotografía digital a color tamaño carné (4x3 cm, terno oscuro, fondo blanco)",
+          "type": "photo"
+        },
+        {
+          "id": "r6",
+          "name": "6. Comprobante de pago por derechos de bachillerato y rotulado (S/ 415.00)",
+          "type": "payment"
+        }
+      ]
+    },
+    {
+      "code": "PA51008A2B",
+      "section": "PA",
+      "page": "Pág. 39",
+      "name": "Calificación de Expediente para Optar al Título Profesional: Modalidad Sustentación de Tesis",
+      "desc": "El bachiller solicita ser declarado Apto previa calificación de expediente para optar al Título Profesional mediante sustentación de tesis.",
+      "feeType": "fixed",
+      "baseFee": 434,
+      "unitLabel": "Derecho de Título por Tesis",
+      "plazoDays": 10,
+      "calificacion": "SAP",
+      "presentaEn": "UTD / Secretaría de Filial",
+      "apruebaEn": "Decanato de la Facultad",
+      "apelacionEn": "Consejo Universitario",
+      "conditionalNote": "Regla condicional por Escuela (Pág. 39 TUPA): Para Medicina Humana se exige constancia de pago a ASPEFAM; para Derecho se exige certificado de SECIGRA o Práctica Forense Externa.",
+      "requirements": [
+        {
+          "id": "r1",
+          "name": "1. Solicitud dirigida al Rector (FUT autogenerado)",
+          "type": "fut"
+        },
+        {
+          "id": "r2",
+          "name": "2. Copia simple del Diploma de Bachiller",
+          "type": "file"
+        },
+        {
+          "id": "r3",
+          "name": "3. Declaración Jurada de no tener antecedentes penales ni judiciales",
+          "type": "fut"
+        },
+        {
+          "id": "r4",
+          "name": "4. Requisito condicional por Escuela (SECIGRA en Derecho / ASPEFAM en Medicina / No aplica en Ingeniería)",
+          "type": "file"
+        },
+        {
+          "id": "r5",
+          "name": "5. Comprobante de pago por derechos de Título Profesional (S/ 434.00)",
+          "type": "payment"
+        }
+      ]
+    },
+    {
+      "code": "PA5100711B",
+      "section": "PA",
+      "page": "Pág. 21",
+      "name": "Convalidación de Asignaturas (Pregrado)",
+      "desc": "Reconocimiento de una o más asignaturas cursadas en otra Facultad, universidad peruana o extranjera.",
+      "feeType": "variable",
+      "baseFee": 5,
+      "unitLabel": "S/ 5.00 por cada asignatura a convalidar",
+      "plazoDays": 10,
+      "calificacion": "SAP",
+      "presentaEn": "UTD - Ciudad Universitaria / Filiales",
+      "apruebaEn": "Decanato de la Facultad",
+      "apelacionEn": "Consejo Universitario",
+      "conditionalNote": "Tarifa escalonada según Nota 2 del TUPA (Pág. 21): S/ 5.00 por asignatura. Usa la calculadora superior para ajustar el número de cursos.",
+      "requirements": [
+        {
+          "id": "r1",
+          "name": "1. Solicitud dirigida al Rector detallando asignaturas",
+          "type": "fut"
+        },
+        {
+          "id": "r2",
+          "name": "2. Certificado de estudios originales de la universidad/facultad de origen",
+          "type": "file"
+        },
+        {
+          "id": "r3",
+          "name": "3. Sílabos de cada asignatura aprobada visados por el órgano competente",
+          "type": "file"
+        },
+        {
+          "id": "r4",
+          "name": "4. Plan de Estudios autenticado de la Escuela Profesional de origen",
+          "type": "file"
+        },
+        {
+          "id": "r5",
+          "name": "5. Pago por derechos de convalidación (S/ 5.00 x asignatura)",
+          "type": "payment"
+        }
+      ]
+    },
+    {
+      "code": "PA5100AFC2",
+      "section": "PA",
+      "page": "Pág. 15",
+      "name": "Matrícula en Cursos Dirigidos (Estudiantes por Egresar)",
+      "desc": "Facilidad para completar créditos exigidos en ciclo en que no se ofrece la asignatura, en un máximo de dos (2) cursos.",
+      "feeType": "variable",
+      "baseFee": 25,
+      "unitLabel": "S/ 25.00 por asignatura (máx. 2 cursos)",
+      "plazoDays": 2,
+      "calificacion": "SAP",
+      "presentaEn": "UTD - Ciudad Universitaria / Filiales",
+      "apruebaEn": "Decanato de la Facultad",
+      "apelacionEn": "Vicerrectorado Académico (VRAC)",
+      "conditionalNote": "Exclusivo para estudiantes en situación por egresar (máximo 2 cursos). Plazo sumarísimo: 2 días hábiles con Silencio Administrativo Positivo.",
+      "requirements": [
+        {
+          "id": "r1",
+          "name": "1. Solicitud dirigida al Rector (FUT autogenerado)",
+          "type": "fut"
+        },
+        {
+          "id": "r2",
+          "name": "2. Ficha de Seguimiento Académico (Verificación interna Centro de Cómputo)",
+          "type": "internal"
+        },
+        {
+          "id": "r3",
+          "name": "3. Formato de matrícula de curso dirigido firmado por el Director de Escuela",
+          "type": "file"
+        },
+        {
+          "id": "r4",
+          "name": "4. Pago por derecho de curso dirigido (S/ 25.00 por asignatura)",
+          "type": "payment"
+        }
+      ]
+    },
+    {
+      "code": "SE51004D55",
+      "section": "SE",
+      "page": "Pág. 113",
+      "name": "Certificado de Estudios de Pregrado (Por Semestre)",
+      "desc": "Documento oficial con los promedios finales de las asignaturas del Plan de Estudios cursadas por semestre académico.",
+      "feeType": "variable",
+      "baseFee": 9,
+      "unitLabel": "S/ 9.00 por semestre (desde 1985) | S/ 21.00 (1974-1984)",
+      "plazoDays": 2,
+      "calificacion": "Automática",
+      "presentaEn": "Mesa de Partes de Facultad / Centro de Cómputo",
+      "apruebaEn": "Decanato de la Facultad",
+      "apelacionEn": "Vicerrectorado Académico",
+      "conditionalNote": "Enrutamiento directo: Según la pág. 113 del TUPA, se presenta en Mesa de Partes de la Facultad o Centro de Cómputo (no satura la UTD central).",
+      "requirements": [
+        {
+          "id": "r1",
+          "name": "1. Solicitud dirigida al Rector (FUT autogenerado)",
+          "type": "fut"
+        },
+        {
+          "id": "r2",
+          "name": "2. Fotografía digital tamaño carné a color",
+          "type": "photo"
+        },
+        {
+          "id": "r3",
+          "name": "3. Ficha de Seguimiento Académico (Validación interna)",
+          "type": "internal"
+        },
+        {
+          "id": "r4",
+          "name": "4. Pago por derecho de certificado (S/ 9.00 x semestre)",
+          "type": "payment"
+        }
+      ]
+    },
+    {
+      "code": "SE510018CA",
+      "section": "SE",
+      "page": "Pág. 135",
+      "name": "Carné Universitario (Emisión Regular DRSA)",
+      "desc": "Entrega del Carné Universitario emitido para alumnos con matrícula vigente a través de la Dirección de Registro y Servicios Académicos.",
+      "feeType": "fixed",
+      "baseFee": 12.6,
+      "unitLabel": "Derecho de Carné Universitario",
+      "plazoDays": 30,
+      "calificacion": "Automática",
+      "presentaEn": "Dirección de Registro y Servicios Académicos (DRSA) / Filiales",
+      "apruebaEn": "Dirección de Registro y Servicios Académicos (DRSA)",
+      "apelacionEn": "Vicerrectorado Académico",
+      "conditionalNote": "Mejora clave sobre Pág. 135 del TUPA: El TUPA pedía enviar la foto por correo suelto a servicios.académicos@unsaac.edu.pe. Aquí el validador integrado verifica automáticamente que sea .jpg, 240x288 píxeles, 300 dpi y < 50 KB.",
+      "requirements": [
+        {
+          "id": "r1",
+          "name": "1. Verificación automática de matrícula vigente en el semestre actual",
+          "type": "internal"
+        },
+        {
+          "id": "r2",
+          "name": "2. Fotografía digital .jpg validada (240x288 px, 300 dpi, fondo blanco, < 50 KB)",
+          "type": "photo"
+        },
+        {
+          "id": "r3",
+          "name": "3. Comprobante de pago por derecho de carné universitario (S/ 12.60)",
+          "type": "payment"
+        }
+      ]
+    },
+    {
+      "code": "PA5100E965",
+      "section": "PA",
+      "page": "Pág. 49",
+      "name": "Acceso a la Información Pública creada u obtenida por la UNSAAC",
+      "desc": "Toda persona solicita información pública sin expresar causa y la recibe de forma gratuita por correo electrónico o pagando costo de reproducción.",
+      "feeType": "free",
+      "baseFee": 0,
+      "unitLabel": "Gratuito por correo electrónico (S/ 0.10 hoja A4 | S/ 1.00 CD)",
+      "plazoDays": 10,
+      "calificacion": "SAN",
+      "presentaEn": "UTD - Ciudad Universitaria / Filiales",
+      "apruebaEn": "Dirección de Red de Comunicaciones",
+      "apelacionEn": "Tribunal de Transparencia y Acceso a la Información Pública",
+      "conditionalNote": "Solución a la Nota 1 (Pág. 49 TUPA): El TUPA decía 'El formato N° 1 es proporcionado en ventanilla de la UTD'. Ahora se genera digitalmente aquí con costo S/ 0.00 para entrega por correo.",
+      "requirements": [
+        {
+          "id": "r1",
+          "name": "1. Formato N° 1 de Acceso a la Información Pública dirigido al Director de Red de Comunicaciones",
+          "type": "fut"
+        },
+        {
+          "id": "r2",
+          "name": "2. Selección de medio de entrega digital por correo electrónico (Gratuito - S/ 0.00)",
+          "type": "internal"
+        }
+      ]
+    }
+  ],
+  "expedientes": [
+    {
+      "nroExp": "26042239",
+      "fecha": "2026-05-05 17:13",
+      "codigoTupa": "SE510073ED",
+      "procedimiento": "Constancia de Tercio, Quinto y Décimo Superior",
+      "solicitante": "LLACTAHUAMANI AYALA, ADRIEL ALFREDO (Cód. 231453)",
+      "sede": "Ciudad Universitaria - Cusco",
+      "oficinaOrigen": "UTD - Unidad de Trámite Documentario",
+      "oficinaActual": "Decanato de la Facultad (FIEEIM)",
+      "asunto": "CONSTANCIA DE TERCIO, QUINTO Y DÉCIMO SUPERIOR",
+      "plazoMaxDias": 3,
+      "diasTranscurridos": 118,
+      "calificacion": "Automática",
+      "estado": "PLAZO VENCIDO",
+      "stageIndex": 2,
+      "observacion": null,
+      "montoPagado": "S/ 15.00",
+      "historial": [
+        {
+          "fecha": "05/05/2026 17:13",
+          "oficina": "Portal Virtual UNSAAC",
+          "detalle": "Registro de Solicitud Valorada N° 42233 por el estudiante (1 folio)."
+        },
+        {
+          "fecha": "06/05/2026 08:30",
+          "oficina": "UTD - Unidad de Trámite Documentario",
+          "detalle": "Recepción en bandeja UTD. En el sistema anterior (PLADDES v2.0.1) quedó estancado como 'PENDIENTE' sin alerta de plazo."
+        },
+        {
+          "fecha": "26/10/2026 09:00",
+          "oficina": "Motor de Control TUPA v3.0",
+          "detalle": "ALERTA ROJA: Plazo legal de 3 días hábiles (Pág. 120 TUPA) excedido. Priorizado en bandeja de Decanato para emisión inmediata."
+        }
+      ]
+    },
+    {
+      "nroExp": "26015875",
+      "fecha": "2026-02-20 09:30",
+      "codigoTupa": "SE5100E38E",
+      "procedimiento": "Actualización de Código Ciclo I / Rectificación en Base de Datos Centro de Cómputo",
+      "solicitante": "LLACTAHUAMANI AYALA, ADRIEL ALFREDO (Cód. 231453)",
+      "sede": "Ciudad Universitaria - Cusco",
+      "oficinaOrigen": "UTD - Unidad de Trámite Documentario",
+      "oficinaActual": "Dirección de Sistemas de Información / Centro de Cómputo",
+      "asunto": "ACTUALIZACIÓN DE CÓDIGO CICLO I (SOLICITUD VALORADA 15869)",
+      "plazoMaxDias": 5,
+      "diasTranscurridos": 4,
+      "calificacion": "Automática",
+      "estado": "OBSERVADO",
+      "stageIndex": 3,
+      "observacion": "El archivo adjunto de la Ficha de Matrícula presenta baja resolución en el sello. Por favor adjunte el PDF digital descargado del sistema académico para proceder con la emisión.",
+      "montoPagado": "S/ 12.00",
+      "historial": [
+        {
+          "fecha": "20/02/2026 09:30",
+          "oficina": "Portal Virtual UNSAAC",
+          "detalle": "Registro inicial de Solicitud Valorada 15869."
+        },
+        {
+          "fecha": "24/10/2026 11:15",
+          "oficina": "UTD - Unidad de Trámite Documentario",
+          "detalle": "Derivado a Dirección de Sistemas de Información según ruta oficial pág. 153 del TUPA."
+        },
+        {
+          "fecha": "25/10/2026 16:40",
+          "oficina": "Dirección de Sistemas de Información",
+          "detalle": "OBSERVADO: Se solicita subsanar en línea el documento de respaldo sin perder el N° de expediente."
+        }
+      ]
+    },
+    {
+      "nroExp": "26089104",
+      "fecha": "2026-10-25 10:15",
+      "codigoTupa": "PA5100AFC2",
+      "procedimiento": "Matrícula en Cursos Dirigidos (Estudiantes por Egresar)",
+      "solicitante": "AYTE NOA, ALVARO ALONSO (Cód. 231454)",
+      "sede": "Ciudad Universitaria - Cusco",
+      "oficinaOrigen": "UTD - Unidad de Trámite Documentario",
+      "oficinaActual": "Decanato de la Facultad (FIEEIM)",
+      "asunto": "MATRÍCULA EN 02 CURSOS DIRIGIDOS SEMESTRE 2026-2",
+      "plazoMaxDias": 2,
+      "diasTranscurridos": 1,
+      "calificacion": "SAP",
+      "estado": "EN EVALUACIÓN",
+      "stageIndex": 2,
+      "observacion": null,
+      "montoPagado": "S/ 50.00 (2 cursos)",
+      "historial": [
+        {
+          "fecha": "25/10/2026 10:15",
+          "oficina": "Portal Virtual UNSAAC",
+          "detalle": "Solicitud registrada con validación individual de los 4 requisitos del código PA5100AFC2."
+        },
+        {
+          "fecha": "25/10/2026 11:00",
+          "oficina": "UTD - Unidad de Trámite Documentario",
+          "detalle": "Requisitos conformes. Derivado automáticamente al Decanato de la FIEEIM."
+        },
+        {
+          "fecha": "26/10/2026 08:20",
+          "oficina": "Decanato de la Facultad (FIEEIM)",
+          "detalle": "En evaluación por el Decano (Día 1 de 2 días hábiles — En plazo legal)."
+        }
+      ]
+    }
+  ],
+  "notificaciones": [
+    {
+      "id": "n1",
+      "fecha": "Hace 10 minutos",
+      "nroExp": "26015875",
+      "tipo": "OBSERVACION",
+      "titulo": "⚠️ Requisito observado en Exp. N° 26015875 — Subsanación en línea habilitada",
+      "mensaje": "La Dirección de Sistemas de Información observó el archivo adjunto en tu trámite 'Actualización de Código Ciclo I'. Puedes subir el documento corregido desde aquí sin acudir a ventanilla.",
+      "leido": false
+    },
+    {
+      "id": "n2",
+      "fecha": "Hoy, 09:00",
+      "nroExp": "26042239",
+      "tipo": "ALERTA_PLAZO",
+      "titulo": "⏰ Alerta de Plazo TUPA excedido en Exp. N° 26042239 (SE510073ED)",
+      "mensaje": "Tu trámite 'Constancia de Tercio, Quinto y Décimo Superior' tiene un plazo legal máximo de 3 días hábiles según la pág. 120 del TUPA. Se ha enviado alerta prioritaria al Decanato.",
+      "leido": false
+    },
+    {
+      "id": "n3",
+      "fecha": "Ayer, 11:00",
+      "nroExp": "26089104",
+      "tipo": "DERIVACION",
+      "titulo": "✅ Expediente N° 26089104 derivado automáticamente al Decanato FIEEIM",
+      "mensaje": "La UTD validó tus 4 requisitos de 'Matrícula en Cursos Dirigidos (PA5100AFC2)'. El trámite se encuentra en el Día 1 de 2 días hábiles (Silencio Administrativo Positivo).",
+      "leido": false
+    }
+  ],
+  "estudiantes": {
+    "231453": {
+      "nombres": "LLACTAHUAMANI AYALA, ADRIEL ALFREDO",
+      "facultad": "Facultad de Ingeniería Eléctrica, Electrónica, Informática y Mecánica",
+      "escuela": "Ingeniería Informática y de Sistemas",
+      "correo": "231453@unsaac.edu.pe"
+    },
+    "231454": {
+      "nombres": "AYTE NOA, ALVARO ALONSO",
+      "facultad": "Facultad de Ingeniería Eléctrica, Electrónica, Informática y Mecánica",
+      "escuela": "Ingeniería Informática y de Sistemas",
+      "correo": "231454@unsaac.edu.pe"
+    },
+    "231455": {
+      "nombres": "SUCA HILARES, GABRIEL CALEB",
+      "facultad": "Facultad de Ingeniería Eléctrica, Electrónica, Informática y Mecánica",
+      "escuela": "Ingeniería Informática y de Sistemas",
+      "correo": "231455@unsaac.edu.pe"
+    }
+  }
+}

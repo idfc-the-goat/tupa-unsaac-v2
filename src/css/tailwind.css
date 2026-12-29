@@ -1,0 +1,18 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ===== Mejoras institucionales y de accesibilidad (WCAG 2.1 AA) — se suman al prototipo sin tocar sus estilos ===== */
+.skip-link {
+  position: absolute; left: 0.5rem; top: -4rem; z-index: 100; padding: 0.6rem 1rem; border-radius: 0.5rem;
+  background: #fff; color: #681414; font-weight: 700; box-shadow: 0 2px 8px rgb(0 0 0 / 0.3); transition: top 0.15s;
+}
+.skip-link:focus { top: 0.5rem; }
+/* foco SIEMPRE visible para navegación por teclado */
+:focus-visible { outline: 3px solid #f59e0b; outline-offset: 2px; border-radius: 4px; }
+main:focus { outline: none; }
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+}
+@media print { header, aside, .skip-link { display: none !important; } }

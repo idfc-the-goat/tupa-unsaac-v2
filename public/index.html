@@ -1,0 +1,1910 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>
+      PLADDES v3.0 — Plataforma Web Optimizada de Gestión del TUPA UNSAAC
+    </title>
+    <link rel="stylesheet" href="/css/app.css" />
+    <meta name="description" content="Plataforma web para consultar requisitos, registrar y seguir trámites del TUPA de la Universidad Nacional de San Antonio Abad del Cusco." />
+    <meta name="theme-color" content="#681414" />
+    <script src="/vendor/chart.umd.js" defer></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      body {
+        font-family:
+          "Inter",
+          system-ui,
+          -apple-system,
+          sans-serif;
+        background-color: #f4f5f7;
+        color: #1f2937;
+      }
+      .unsaac-gradient {
+        background: linear-gradient(
+          135deg,
+          #681414 0%,
+          #8b1e1e 60%,
+          #520f0f 100%
+        );
+      }
+      .unsaac-gold-badge {
+        background: linear-gradient(135deg, #d4af37 0%, #b5891c 100%);
+      }
+      .step-active {
+        background-color: #7a1c1c;
+        color: #ffffff;
+        border-color: #7a1c1c;
+      }
+      .step-done {
+        background-color: #059669;
+        color: #ffffff;
+        border-color: #059669;
+      }
+      .custom-scroll::-webkit-scrollbar {
+        width: 6px;
+        height: 6px;
+      }
+      .custom-scroll::-webkit-scrollbar-thumb {
+        background: #cbd5e1;
+        border-radius: 9999px;
+      }
+    </style>
+  </head>
+  <body class="min-h-screen flex flex-col">
+    <a href="#contenido" class="skip-link">Saltar al contenido</a>
+    <!-- TOP INSTITUTIONAL BAR -->
+    <header class="unsaac-gradient text-white shadow-lg sticky top-0 z-30">
+      <div
+        class="max-w-7xl mx-auto px-4 py-2.5 flex flex-wrap items-center justify-between gap-3"
+      >
+        <div class="flex items-center gap-3">
+          <button
+            id="btnMobileMenu"
+            type="button"
+            class="lg:hidden p-2 rounded-lg bg-white/10 hover:bg-white/20 text-white"
+            aria-label="Abrir menú lateral"
+          >
+            <svg
+              class="w-5 h-5"
+              fill="none"
+              stroke="currentColor"
+              viewBox="0 0 24 24"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                d="M4 6h16M4 12h16M4 18h16"
+              />
+            </svg>
+          </button>
+          <img
+            src="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAgGBgcGBQgHBwcJCQgKDBQNDAsLDBkSEw8UHRofHh0aHBwgJC4nICIsIxwcKDcpLDAxNDQ0Hyc5PTgyPC4zNDL/2wBDAQkJCQwLDBgNDRgyIRwhMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjL/wAARCAC/AJQDASIAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQAAQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/9oADAMBAAIRAxEAPwD3+iiigAooooAZSEqoycD3JrnPFHjHTfDFtm4fzLhhmOBD8zf4D3rxzWPHWqa7eA3rMliG5tYXKqR/tHqamUkkdeHwdStqtEevap4+0DTGMX2v7VcA7RFajec+mfuj8TXN3PxPmecwW1jFDI4zA0828Sdf7nGOOuTXC2Omkt9lt7aaRjL5sTR5J2EcMOzEcAj610Nj4J1+88qW5trSLbFsxMQuMnJ+VB0/EGud1pP4TsWFoUn77uNsPiZ4h1S+W2+0aVYKQT5kkbY4HTlqvReNNY88KNT0qNkjLSPMHMcx7eX04HQ9KhPwjPzSS6wqg5Yqlvwv/j1XL34ci/0vTbRbwQiBWCy+Xu3ZOeRkY/WtFN21JmsM5Lldl1M60+MmpRvtu9NtpVzjMTsn8812Nt8RtLZ1jvElt2L+XuA3pvwDjI579wK4dvhVqlndxTQ3NvdRRuGKnKM2DnGOR+tU9Q0rULa7huNQtHgS33SFNgVXfPykMuVyeOpzxWcq0k9C50MLP4D2601C0vohLa3MU8Z43RuG/lVztXzomoXWmSHUFubyGRJTFEiSgSN/EfMOCDjPTH5V3egfFO3aaK01hlVnVSLpB8oJHRx2I7kcfStYVVI5auBnBc0dUeo0VDDKk8ayROrowyrKcgipq1OEKKKKACiiigAooooAbx1rifHPjeHwzbfZrfEuoSr8iZ4Qf3m/w71s+J9fg8P6U1xK6CRzshVzgM56Z9h1NeEakza3cyXMzlNRYFn8yQFJh6q3QfTpgdaznUUdDuwWGVSXNPZFSW4j1JLy71G7uJNSkZTHxkPnrn09q6HSvBIg07+1vEDm2tQMx2+4K8p7Dnpn866TwB4HSCKPV9UiDTMN0ETDhB/ePvXZeJrRbnRpyIFkmhQvFxyrD0rB3s2jsr4tRfs6WxxUPie904bdJ0yxW3AG5dx3dOCXyM8fj7VLN461O7g2JFBYy5IysglLf7uQOc9sVyF1HNEQIz5ZkkG5mzhx6KPTHpSu0QtxbNtiKknzd5IYdlyuScdfSs5XUVZ7kKEJPVa9zof+Em8TWwZJruznB4ZZYufzXAB/OtzU/F15Bolm1nbQpO2AxlcMowO205auFilDMPNYKpUD5ZlbBHfkg8+hq7JewTW62zMyxwj93IGTJPfI3f1ocpReg5U4Nr3bGn/wkviXcLiXVYVhBG9YoVwPqCCQPfJqxJ471mbFvBZ2DnaDvLFvM+i5AH5muTlKu+S8aRnHDTZxj/dJPP0NSNKZkR9pbyR1BOXP973Pb1obfMlfQbpwtflsakIsb+dY7mOxsrwv5kbQqyxCQdMoTx05II+h4rNn02fR5bqdoTK7xFoboOG89m4+XHbk8jn164qbw7BcS3cMaSLPJK4LhXHzruGcrn0z1H869eutPtb60+zyRgKv3CvBQ9ivpRyO7SdyPrLpWXR/geV+GPFs/hO4t9MnkmvEc4mhX5vJYnop9fUdM17RZ3tvf2iXNtIJIZBlWHevEfEWgSeGriVreALK6syXPOAvGcdfnJOPYfnV/wAMeK4/DetNpV1M7Wc0xBd2LbMgEOSe5JO4f/XralVd+Vk4jDxqx9pT3PaqKYrB1DKcgjIIp9dJ5YUUUUAJTSQoJPQUZ6VyXj/Wl0rw+YhcCCa7byUfugP3m/AZ/HFJuyuXTg5yUV1PPfFmvy63r0rW5gkjgJihgmQZZf76FhtJJ/HAHvU/g3QJ9Z1Hzr5QbG0YN5TWyx/vfTgDpwT+Fc9FHJJFb2wlh1Ab1jjRo2OQSAAGxxjPrivatH0xNI0eK0U5ZUy7f3mPU/nXEvfldnrV5qhSUI7mhvQDG4fnUchUnhh09ait7eE20RMMZJQZO0elNkaxifY4hVvQqK0ckeTd3ucFrXgi+muJri1uIplkO4ox2lj754rjrq0ayOx5YGbOCsThsH3xXubQQFCRFH0z90V4rcwM91eyLtCpM2R36mhJM9PBT5ovndkimkLOMhoh/vSKP61Yi0u7uATBEJAOpR1OP1p0tntkjSNtxk9eK6rwvez6bolxLHatcAT4kVOoGOtKSsjetVgoc1N3OVfRtSjHNjMc/wB0bv5VatvC2qXiApCg3HGyVgjfka6i78eW6arZ2lqglS4xh89M8YPoc1tahq8P9mSXVsY5zC4BBOQD059h1/CsubucTxVTsjO8N+EbjS71by7u1LqPlRDnjHTPpXY7h6j8657wrqo1mO5WeK3doXwJI4woceuOf510X2eD/njH/wB8itYs5ZzlJ3kVdT0+DV9PktZWKsRlHRsMjdiD2NeB6jodxYazeWV7PHFLCrSb5WOJe4we5NfQM0UcbwskaKd/UKB2NcZ8S/Dy6lpS6pAv+kWv3yB1j7/l1/OjzOzA4hwnyPZk/wAL/FB1PTG0q6kzdWg+Qk8vH2/Lp+Vej184+G0v9G1231GB4jHBIRMVlXbsGNwJz6H88V9DwTJcQJNEwaN1BVgcgg10QkpLQzx9FU6l47MsUUUVZwie9eNfEPU5dR8RyWNqyK9lGqq0gG3LcuMngHGz8jXr08iwwSSOcKqkk+gFfPNzqa6rqjXFrqM1tLNKXMcgwhZjnt16457VjWbUbI9DL6fNNy7HTeANMa71xrq5MX+iJuk8ortL9EJxxkDf+lenR31pdb1gnjkZRyFOcVwGlKmk+AZrmMeW2pXLMuFxhS2APptH610+hQ2ktpHewE+b5AhcZ4GPainC1PmZjiqvPWa7EsVzKms2dsZW2SQbsbeMAdPr3z7Vzet+JtMbUbopNk22FZccOR2Hr6U7xZcTQahpEdrObaaaB8zccAL05+teawGFbvbdbnjZiCVPOfWs1FNamSR7xp2owappEd7bf6qRMgentXkkAMmtXGCBl3JyccZNdd4Cnezlu9EmdSNvnQsp4KnrXO+ItJn8P6sfnWRJ8ujke/IIprRnbg0pRlTe72GlhNFKvB8tWByT+FbPhZNQfQ2GnNEG+0fvBKMgriuSa7kYEYQZGDtGK7HwraS3fhueO3uGgm84Msi9iKmpsa1MPKjRd+rRzQtI9L8Q/wBqpH9p8iQicrGVVWPpXbW0baj4dk+xFGmn3JGzkdCDgHFaFlosVjpklqpWR5CWd5EBDMe5FL4c0eWxhkM0yO7TF22Lhc9OB2rLc8+TZFoFuumXGoiUIn2eKFX2EkDEYJxms+28Tf6TbXT3AMU8wjOFOCDnGB25xTL+2v57rW7C1uikz7Np/vjbnHsccfhXnSW2oQlXCSr9nkyoboGBz0reEVa7J6nu9z1h/wCun9DUIuLO8MtmZY5CylXjznI6EVBZX6alpdheJyJcN9DtORXPa7JbaPdWn2ZjvjmaZxuyQDjj6Hmqpw520Q5OOpwGq6Z5GqvoryNHBbEtIsceAEB4dz3JXGOvJxXqfw71VdQ8OmAI6C1laONX+95Wcp+nH4VyfxHsXS9hvorxbWK4h2zEqeSh45Azn5v0p3wzv44NVNolw8wuEZWkddu5lwy4zz0L/pWdN8s7HqVv32GU+x67RRRXWeSc146vPsHgvVJhwTAYx9W+Ufzr53a0mSG3ldCI5yRGfXBwa9r+Ll00HhKOFT/x8XKIw9QAW/moryLw/bm48SaZbyKSrXKZVvTcM1jUZ7WXrloSme06rohbwjbWEQLtbIgUD+LAwf0zWZ4OmSOW4tXBEpXIJ9uoNdVqkEs+nywwPscrwc1z3hjTMb9QkyHAMag9/Un862hJeycWeLUTdTmJfE/hi31/SreSSZopLWPcrAZyMcj9K8V2PMEUgqfTvX0SwDaWQehh/pXkngnRhqN/JcyrmK3GQD3bt/jWNPXQu5oeENF1bT/ElhcTxnY8LOWLZ2p059Otd9e29nqcq+dDHNHGOCw702MBNRjyeTayKP8AvoGuU1+dtMWW+0++V7khVltZH4Ix0ArKtvYqDd7o6FdE0WRmC2duxU4IHauM8UltL1j7PYO9vF5asUiYgZ9aj8Fzaiun3N0LhRJLcBFWXLbRUviqR18SqXUBjAqsBz1HOKzgtdTuw1SSm7+9ZbGP/aOprGH+13IQ9D5hrvPBOvwXFithczn7YHOA55cHniuO+yq8XkEttVhjLevNT+FyZPF9ocAbWI4GOgIrZpW0NXKNeEly2tqdXdakun+I7wLGHmnnjjUn+ECNM/jzVnxJo97ewLd6aEN2hIaN+ki/41h3L/a/ibcWBHESpcfmgH/std/bg+Xk855rSmrrU8puxyHga68/w5FGwIeC6dXGOhOT/Wse6t317XZFtYyI3kBY+igjmtLwSAsOoQ46ag3/AKDUw0ie016O3tnZYtwmDZ/hzyD69MfjWlGSi5dyJpuxP47tIpfDkc8oQi1lEg8z7u7BVc+25hmvP/DV3c2niXTbi7lgkka5RI0iC7lDfKWO0cLg969T8UJv8KaidoYxwNIARkZX5h+orx2C7+zbEiuVN0cNLMkOduDnYuBx05NcktJ3PXw3vUZRPosdBRSRndGp9qK7DyWec/FKd1i0qBdoLSSOHZdyowXAJ/7669q5HwnHJJ4p02O8uYLiYSl08shiqiNickD12/lXV/EwI15pomluEhEMxcQKSzjfFx7DOOfaub8Gs03jKxPCxRrII4hCU2/KecnrXHVd52PXw+mHfozuNTun1DxH/Ziu628EJmmCNguey5/Kqmg3n2i/i+yxvCjJJ58JcsFA+6eehNUtZ1GPR/Hn2khijRL5oHvkf0Brq9OvbLULZrmy2bWJ3YXBz7073ZjUi4U07aNEer2V1qHhyS1sphFNJGAGPp3H5VV0DRY9G0xbVBljy7Eck8Vqw3tusEamUZCgHg1nW9pZQareX7X88jXKhBGxOyMewqoVYx3Z59hNSY219psoUkM7xNgdNynH61z+vy2kYa2tIgNVnWP5vLySp44JroNKtLbS2mH9pz3MUhyqT/N5f0NOubnS7RlnnvIYv4UaReR7A1nUmpO6KinfQ4640mTw1NHcC7V4pNvmQOcGU9wMVV8WTf8AFTJMRgeVG2PTiuyl1nQZtpfUrORkOV39jXLajDpmueIZp5dVggt1jRQwOSx9vaiOj1PQwkXGbc00rdjEGoKLv7RvJP8Ad28Vf8HAy+LIGHbcx+lXl8N+Hup8QAn0ytdR4f0rRdJj+0WkolkkH+uY5yPb0q3JJG050qMJKN7vTU5aK4VPjVfKc7jbxDj05r035VXqABXK/wDCNaU3iW51/wC0ML6VRGjqcbUxyMd81sPBbyWItTcnry2eTRGsoqx5DVzkPBNwGk1Qp8xF1vHvw3+FXIL6a9liiF/cJezQ+cu0Dy1P93H6Vv21lZ2KQx26xBi/JRQCeD1qnqFzpOhGa4EcSXboSFHVj/8ArqXK7udOH191K7Eg1Aa74Quy4AlMMkUoHZsH/wDXXkTazbPOsk13ekswaRYURR7j1x2r03wiAPCeoSZB3PISPT5QP6V4s1tOLX7UYm8gvsEmON3XFHKpWuejhqaTnHsfTejz+dotlK3DSQIx/FRRTdD/AOQDp/8A17R/+giiuw8eS1ZwfxTnt4LvS5LmSZVMM4CxnG85jwCR27/hWD4KkuZ/GFlc3JlClJEjVkKqoC54zW58WruWwk0m5hClsSx5ZQcZ2Hj0PFcp4K1IXnjbT3k8wSnKYLkrgREd+54rlqRfPc9WhFvDX8mdL4+spI9XivFHySRhQfcdR+WKXwLeSJeT2wTdHKm5ueVI/wD112WtaVb6rZeTcPsVXDh89P8APSuJ0TT7jS/GMVrMOdrlWHR12nmokmncdOtGph3TlukdpF/qk/3RTqiSSNUiVnUMy8An2qWvLk3dnmctgrkPiEM6RbH0m/pXXEgDJPA61yPxAYNotsynIM2QR34q6F+dHTgl+9j6nnQGSAByeBWzfaP5GmRSoP3iDMn41T062kklFxsJhhYb29M9K6YkyxNlnKkHP0r1z1cdifZ1YqPQ4uvWvDCbvDen4wP3I615beWstnP5cyFCw3KD3B6V21jqEVvpuixG+MDpCrtEBneK568OayFmSVSlFxOsdwhA25Jp0eJBkDH1rntU1TTJ4mkNy0YB3MzKTgelS2Os6dFZARTsS0e0OFOD74rm+rnh+xqfym7uWKWN2B+Vs8Drwa811q9e91W4nbO53IVW/hHb8q6vSdQSTTrhbe7NzLbh23Y5B2tgfnWDoeg3GuyyMCUhXrIR9456D9a1hFpcp6OBUafNOeljpNFt30/4e6hO2QZIZZRn024H8s14ubqc2gtTK3kB94jzxuxjNe/eJzHY+CNQRQFRbVo1A7ZGB/OvArOE3F7bwDkyyKg/EgV0xXQ1wsudVKj7n1BaoI7OBGAysag/lRVmMYjUe1FdR4jlqedfGOHd4bspdv3LsAn0BVv8BXmnh5H03xZo7GSNvMkjbKNnAc4wffHUV7H8SrX7V4IvsLuaLbKvttYZP5ZrwCKQxTRyKcFGDAjtisaiPYwD58O4+p9AeJ7dp0tjIk0lmGPnpD97BBAPHoagsUW61aGSCGQWtlbGNJJAQWY49evArUl1WGPQ01MZaJ4ldQO+cYH61i6Zqt1bXEdlfAN9pJZPnyyZ6Ail7NyhzI8uVXk91mVrHh6/1DXLG+t5gIURAy7iMYyf16VuTa5p1vOYJLlfOXqgpt3rNppgt45y+50z8i5wAOprhNcLXFwbm1ixZzXaKCw+838+9eXy8z1O2lB1klPRLY7LVH/t7Qp10i6VpD0KnFclq+nahY+EbWC7LSXDXA2IDuIGOBWzpGpxaTJeR3qMbpnHEa53cdB9KZ4zvVufD9jeW7MoaYMh6EcGnTTjUS6GlKM4TUI7X3OR0my1DS9JuYrpGE1zdKZVB/1QA6H3NbS35Nw9r5YAVSN3viqulytcWMm+UtI0mXLZJzUwtSLt7gSDLZ4wa9KSbasc+Jko1OWW6MHUtP1O/wBQtL2GF5CLfy3izyVX+OtieGL7Bp9wY1Msdom1iORUOtSyRJBtkKMAVyhxkVan/wCQPZf9eiUS3R6NC8qSl0bMU6hNM3lyQg27Ns3HufTFdbAmgR3SaaJwkyqPk3YA9q86OuQrqsOhmzkFwJ/N88P8pUgnGPxru9Pjtb7VuVt1xN5wWRQzscdvTkVVrHJKrKTd3az6Gn4OtII7u6WONVErDdjucMM1Opii0SK3a9ks7m0dw0Mf3nbnHHf/AOvSeFHVLyd2OFUgn6YatFNaE2qQ3kltssX/AHYchT82eCe/as4UnNuxhWrKE2n5EfjG5dPA8CXqDzbhoVkUnAyCGbOOgwprz7w9o9l/wlGlQi5eS5+0o4SMbkYKwJ+b0AB/Ku6+It1MqWFvApLZeQssioU4C5yeOjNWN4Gt72XxZbieSGeGFXmWQFd4IGznBOB8/wClSm/aWTOilJww8pbXuexjpRS0V2HjlDU7VL/TLqzf7s0TRn8QRXzzbaRHZK0940Us8ZO21EigZBxh8n9PavpIjIxXhvjLQIbHxZeFLCW4e4b7Qo8zbGA3UseP4g3cdRWNa/Lc9LLqjUnC+51nhnfrXgL7CW/0i1Pk9eMqQy/hjbVjSZLO81dpZbQRagiEOWbqcc4FYPgTU1tdcNg724+1RY2wA7VdOgyeCdvp/drrr63hPiO1KRSrOql3kUYUrg8E/X+dFKd4OLOXF0+Wtfucp4ohnN9atE0qF4AqNGm45wflH1zzWEbeWz0VzdXBlfzNogdQpiPB346+1eitqNjbvbwT3ESTOoKqzDPSuN8R6dcTX13JJazfOw8to0LAjGO3evMjP3rM9HDVXZRehSm0+aLUGkN3c3IRAGuIizdR9aua/A8HgnTkkUq3m52kfdHPFbnhxRp1rdtcRNb224FWn4P0NUvHFzBd+H7ea3lSSMzAgqQe1OMr1EjWFRyrRj0T3OU0WMygoHKgvyR9K6BLOJe7n6saxdByIJpB1Ukj8qjtbqf7SjmRiWIzk9a7ZT5WceOhzV5D/EihZLcD+6afeWUctjplyxYPHaLtwePxpPE3+st/oatT/wDIGsP+vRap7o9Ghph4fM5pVszfiQRjzx8ok2fpmu0umFnrVvcSxKVIwiqwBJ25B9SfvVwY1Sx+0Q6aHm+2rcFzG0WF2887s/0rt9TuJbW9jtPs887TyRS28nLBOgYew6/nWjVjhnL2j2tqaHgiyiS9vAu4rO4dg5z1DcVd+zWZMmjackzSTSjzWdtyxqDn5aj8JKWurlQSpIGCO3DVtaK+n6b4fnv1JLRqzTuw5yBkinSlyqTOPEx5qqijhfHl+kutzmFrYyWiCJknXduXg5UEYzliD9K3/hbpqLLfakYo45HVImWMgqrck4xxyChx2zXETeZJPJPcxzSzXMpZg7ZtuWyBlcnOT0r2HwXYGy8MWu+KKOScec6xLhRu6DHsuB+FYUtZ3O3FNU6Cpo6aiiius8kSvP8A4l6Mb3S4b+OVoTayATOg58liNxx3xwfwNegd6r3FvHc28kEyB45FKsp6EHrSkrqxpSqOE1JHz7DfrFeRvDHPFHAR9mkePOHJDKT7tjk85HQYr2rTb9NW0mO7jXDMpDoeqMOGU/Q15Hq1pN4f1q60+UmBIk8z7Un+tliHCBc8A4wpI9K2PA2vf2e5WZZIbG6cBfPlDHOMbh0OOACenTpg1w/A7M9XEwVWmpxNjUvCo1PVbXUBc7DEqhkxnlf/AK9dPjjFDL5U7x9id6fQ9f1orzqqalqcDqSkkn0M/WtNOraXNZiTy2ccNzXGa7oraJ4RhtnlEjm4DMRnAJHQV6HXK+Pcf2JDnp5wyaqhJ86R1YSrJVIx6XOU0IEafc8H5jgcZzxVe3ilWSPMUgwRn5DV2El41Ky2wXHG6D/69PxJ5YYvahvkypjGQGzjjdnt3Ar0G4Te+w68JzqSe12VvEnzeQwBxyM4xVu60l59H0e/E8ixrbCNkU/KTzjNVrxgkEiyvARg/chwfw5rtdAijm8K2MUqhkeAAg1FStFWa2NfaSpUYprZnl8mlQLqa3ckZ+0KuwMT2r1Ce6jtLFZHI3bPkHcnFZOqeErmeKSOyuY13fdaQkMvPt1pdL8KXUMMUeoXaylBhmQkl/z6VqsTBK9yKs6U7NO1i74E06S1kuLh55ZRcS5USHO0AdB7ZNQfFLWkstKj0mAhZbo7pAOyD/E/yNdKtxa6TZTXsu2K2tY8DH8h+g+teJavqbeIdVvdQurgRMRmKMqTkZwFHpx3pU5OSu+oYWl7Wr7R7Il8JWl3qPiO0sbeSRVlf97tP8H8X6V9JRqI41UDGBgCvMvhH4eNvaTa3OmHuRshz1CA8n8T/KvUO1dUIpK5z5hWVSrZbIdRRRVnAFFFFAHIeNvDZ1uwW5tUT+0LXLQ7hkOO6H2IrxuGRoUury/uQl8++FFblouOfl7f3R0xz6CvpGvO/G3gj7dcnWdMhX7YqkTRAAGUY6j0cdjWNWnzanoYLEqD9nPYzPCnie2ntItOursssYVYbp+GQ9Nrf0PTt9eyYSRf61CB2dRkH/CvFdKjgEr2cUUjKrCS6aePBIU8R7RkjLY9639D8ez6GEs9QdLy3zt2xks0I7AMeGGPf8a45U4zdmjor4RyblSPSt6f31/OuY8co8+iRrCjSN5oOEG4/pW3YalZa7bs+n6qZYSuWgBAdfbP3hz65rHS/wBT0/Tr25t7FQinLo0boIj6ruJDAd8AU4YWMZKSZz0eanNSe6OAgjv4gIzbXQjJydsJz+BxWm0sph2G2vCpA+URsCP0613lrDNp9pLeanq5ubKeNW54YOf7m3n6AVhaLrkcusPb6ld3C28DbIGbegYk8eYf05rWVGLdzuniXVvLl27HFzw6hN8ptrllB4zCQfx4r0zw+Gi8O2CSBkYQgEMMEVBdLqWiXMN1/aEl7d3c5RbQn92VPTAxxjjJq3Yi5vtYePUYf3yr/rYkkjERH90kkEH1GDSqUIzjbYxxOIdWCVkki9kEZGSB6AmpDGUhaadhBAgy0jnHFVb/AFyx0Vtl9qP2m5P3LZNoPT0/qxxXnPinxZd6rJZSvIo09pCTbIMqwVsHcT978sVzqhCL7nLRws6j8h3irxTY6062u+4XTYnwiQkBpCP4zkHj0H8qy9A8Iya34jjsYZDJZALNJOBjEZ5H0Y9Mf4U610P+1NWFvY2WLvfte1bcYtv98MCCq/X8M9K9t8OaFBoGnJbxYaQgebJjG4gY/ADoBXXSjd3Wx2V68cPT5Ibmra20VpaxW8CBIo1Cqo6ACrNJRXUeLe4tFFFABRRRQAUUUUAcV4q8CW2vRyzWkrWd664Z04WXHQOB1+teL6x4c1Tw9d+XqNmwjDcSLzG49m/ya+m+1QT20N3A0c8SzRuMMrKCCPoalwTO3DY6pR0eqPl2S72XzXFir2a5zGqSElP+Bda7DS/F/iC00xJ5b5Z7dy0Y+0Q71Uj++wIbn8a7rVvhXoOoBpbQS2Mh5/dHKZ/3T/TFc7c/DDW7OCSGxmspo3TY53NEzjOeRyufesJ05W909H63h6sUn+JXtPFC2Ekc0mgaV5xRX8yJjHsLdBypwT7fjUNv4thsr2e4Hh1ma+cxkSXYKMQeQDtx19ajuPDmuWN3cXM9g4gcKHhLQyoyqANpyw9OCBVGy067FtbRSWbSWkkhcxrIu6I7sqVJPXHB9ayvNboqMKTV09/M1ofFEltO8mmaRpdldbC+2WRpGKjrt2jA+mRWfP4z8R6rps08d6kTqxZooowD5fqCcng9avaZ4I15J3k+ySKsjs2DJEVZSCOu7Knn0NaOn/C/UIjBLcX1taiAMcxqZmYHscgD9DT5Jy0IcqEHdtP8Tkria7bUJZLhnuNMmjJWV8sgG3ghuzZ/HtWj4c8Jaj4is7RY7V4LdEdHubhcLhmJyi9WOD16V6Ro/wAOtA0mUTPb/a7jOQ9xggH2UAKPyrrlAUYAAx6VrCiluc1XMEly0l8zI0Hw7ZaBa+VbKWduZJnOXkPqTW1RRW6VjzJScndi0UUUxBRRRQB//9k="
+            alt="Escudo UNSAAC"
+            class="w-10 h-10 rounded-full bg-white p-0.5 object-contain shadow"
+          />
+          <div>
+            <div class="flex items-center gap-2">
+              <span class="font-extrabold tracking-tight text-base sm:text-lg"
+                >UNSAAC · TUPA DIGITAL</span
+              >
+              <span
+                class="text-[11px] font-bold uppercase px-2 py-0.5 rounded-full bg-amber-400/20 text-amber-200 border border-amber-300/30"
+                >Prototipo v3.0</span
+              >
+            </div>
+            <p class="text-xs text-rose-100/90 hidden sm:block">
+              Texto Único de Procedimientos Administrativos · R.R. N°
+              CU-520-2024-UNSAAC
+            </p>
+          </div>
+        </div>
+
+        <!-- ROLE SWITCHER & ACTIONS -->
+        <div class="flex items-center gap-2 sm:gap-3 flex-wrap">
+          <div
+            class="bg-black/25 p-1 rounded-lg flex items-center text-xs border border-white/15"
+          >
+            <button
+              id="roleStudentBtn"
+              type="button"
+              class="px-2.5 py-1 rounded-md font-semibold transition bg-white text-rose-950 shadow-sm"
+            >
+              Vista Solicitante
+            </button>
+            <button
+              id="roleAdminBtn"
+              type="button"
+              class="px-2.5 py-1 rounded-md font-semibold transition text-rose-100 hover:text-white"
+            >
+              Vista Oficina (UTD/Decanato)
+            </button>
+          </div>
+
+          <button
+            id="btnCompareChanges"
+            type="button"
+            class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-amber-400 text-slate-950 hover:bg-amber-300 transition shadow-sm flex items-center gap-1.5"
+          >
+            <span>✨ Antes vs. Ahora</span>
+          </button>
+
+          <button
+            id="btnTopNotif"
+            type="button"
+            class="relative p-2 rounded-lg bg-white/10 hover:bg-white/20 transition"
+            title="Ver Mis Notificaciones"
+          >
+            <svg
+              class="w-5 h-5"
+              fill="none"
+              stroke="currentColor"
+              viewBox="0 0 24 24"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9"
+              />
+            </svg>
+            <span
+              id="notifBadgeCount"
+              class="absolute -top-1 -right-1 bg-amber-400 text-slate-950 text-[10px] font-extrabold px-1.5 py-0.2 rounded-full"
+              >3</span
+            >
+          </button>
+
+          <div
+            class="hidden md:flex items-center gap-2 pl-2 border-l border-white/20"
+          >
+            <div
+              class="w-8 h-8 rounded-full bg-amber-400/20 border border-amber-300/40 flex items-center justify-center font-bold text-xs text-amber-200"
+              id="activeUserInitials"
+            >
+              AL
+            </div>
+            <div class="text-left leading-tight">
+              <div id="activeUserName" class="text-xs font-semibold">
+                Adriel A. Llactahuamani
+              </div>
+              <div id="activeUserRole" class="text-[10px] text-rose-200">
+                Estudiante · Cód. 231453 (EP IIS)
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- MAIN WORKSPACE -->
+    <div
+      class="flex-1 max-w-7xl w-full mx-auto flex flex-col lg:flex-row gap-5 px-4 py-5"
+    >
+      <!-- LEFT NAVIGATION SIDEBAR -->
+      <aside
+        id="sidebarNav"
+        class="w-full lg:w-64 shrink-0 bg-white rounded-xl shadow-sm border border-slate-200 p-4 flex flex-col justify-between hidden lg:flex"
+      >
+        <div class="space-y-4">
+          <div
+            class="pb-3 border-b border-slate-100 flex items-center justify-between"
+          >
+            <div>
+              <p
+                class="text-[11px] font-bold uppercase tracking-wider text-slate-400"
+              >
+                Navegación TUPA
+              </p>
+              <p class="text-xs text-slate-600 font-medium mt-0.5">
+                107 Procedimientos Oficiales
+              </p>
+            </div>
+            <img
+              src="data:image/jpeg;base64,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"
+              alt="Logo DAII"
+              class="w-10 h-8 object-contain"
+            />
+          </div>
+
+          <nav class="space-y-1.5" id="navButtonsContainer">
+            <button
+              type="button"
+              data-view="catalogo"
+              class="nav-tab-btn w-full flex items-center justify-between px-3 py-2.5 rounded-lg text-xs font-semibold transition bg-rose-900 text-white shadow-sm"
+            >
+              <span class="flex items-center gap-2.5">
+                <span>📚</span>
+                <span>1. Catálogo y Calculadora TUPA</span>
+              </span>
+              <span class="text-[10px] px-1.5 py-0.5 rounded bg-white/20"
+                >107</span
+              >
+            </button>
+
+            <button
+              type="button"
+              data-view="registro"
+              class="nav-tab-btn w-full flex items-center justify-between px-3 py-2.5 rounded-lg text-xs font-semibold transition text-slate-700 hover:bg-slate-100"
+            >
+              <span class="flex items-center gap-2.5">
+                <span>📝</span>
+                <span>2. Registrar Trámite Guiado</span>
+              </span>
+              <span
+                class="text-[10px] px-1.5 py-0.5 rounded bg-emerald-100 text-emerald-800 font-bold"
+                >3 Pasos</span
+              >
+            </button>
+
+            <button
+              type="button"
+              data-view="seguimiento"
+              class="nav-tab-btn w-full flex items-center justify-between px-3 py-2.5 rounded-lg text-xs font-semibold transition text-slate-700 hover:bg-slate-100"
+            >
+              <span class="flex items-center gap-2.5">
+                <span>🔎</span>
+                <span>3. Mis Trámites y Tracking</span>
+              </span>
+              <span
+                id="sideExpCount"
+                class="text-[10px] px-1.5 py-0.5 rounded bg-slate-200 text-slate-700 font-bold"
+                >3</span
+              >
+            </button>
+
+            <button
+              type="button"
+              data-view="notificaciones"
+              class="nav-tab-btn w-full flex items-center justify-between px-3 py-2.5 rounded-lg text-xs font-semibold transition text-slate-700 hover:bg-slate-100"
+            >
+              <span class="flex items-center gap-2.5">
+                <span>🔔</span>
+                <span>4. Notificaciones y Subsanación</span>
+              </span>
+              <span
+                id="sideNotifCount"
+                class="text-[10px] px-1.5 py-0.5 rounded bg-amber-100 text-amber-800 font-bold"
+                >3</span
+              >
+            </button>
+
+            <button
+              type="button"
+              data-view="recursos"
+              class="nav-tab-btn w-full flex items-center justify-between px-3 py-2.5 rounded-lg text-xs font-semibold transition text-slate-700 hover:bg-slate-100"
+            >
+              <span class="flex items-center gap-2.5">
+                <span>⚖️</span>
+                <span>5. Reconsideración / Apelación</span>
+              </span>
+              <span
+                class="text-[10px] px-1.5 py-0.5 rounded bg-purple-100 text-purple-800 font-bold"
+                >Ley 27444</span
+              >
+            </button>
+
+            <button
+              type="button"
+              data-view="admin"
+              class="nav-tab-btn w-full flex items-center justify-between px-3 py-2.5 rounded-lg text-xs font-semibold transition text-slate-700 hover:bg-slate-100"
+            >
+              <span class="flex items-center gap-2.5">
+                <span>🏛️</span>
+                <span>6. Bandeja UTD y Estadísticas</span>
+              </span>
+              <span
+                class="text-[10px] px-1.5 py-0.5 rounded bg-rose-100 text-rose-800 font-bold"
+                >Admin</span
+              >
+            </button>
+          </nav>
+
+          <!-- SEDES OFICIALES WIDGET (SECCIÓN 4 TUPA) -->
+          <div
+            class="p-3 rounded-xl bg-slate-50 border border-slate-200 space-y-2"
+          >
+            <div class="flex items-center justify-between">
+              <span class="text-[11px] font-bold text-slate-700"
+                >📍 Sedes TUPA (Sección 4)</span
+              >
+              <span
+                class="text-[10px] font-semibold text-emerald-700 bg-emerald-50 px-1.5 py-0.5 rounded border border-emerald-200"
+                >9 Sedes</span
+              >
+            </div>
+            <select
+              id="sedeGlobalSelect"
+              class="w-full text-xs border border-slate-300 rounded-lg px-2 py-1.5 bg-white text-slate-700 font-medium"
+            >
+              <option
+                value="Ciudad Universitaria (Av. de la Cultura N° 733 - 07:15 a 14:45)"
+              >
+                Ciudad Universitaria (07:15-14:45)
+              </option>
+              <option
+                value="Rectorado - Secretaría General (Calle Tigre N° 110 - 07:15 a 13:00)"
+              >
+                Rectorado - Calle Tigre (07:15-13:00)
+              </option>
+              <option
+                value="Paraninfo Universitario - Posgrado (Plaza de Armas S/N - 07:15 a 13:00)"
+              >
+                Paraninfo Universitario (07:15-13:00)
+              </option>
+              <option
+                value="Filial Sicuani (Av. Arequipa N° 150 - 07:15 a 15:00)"
+              >
+                Filial Sicuani (07:15-15:00)
+              </option>
+              <option
+                value="Filial Puerto Maldonado (Calle Piura N° 1056 - 07:15 a 15:00)"
+              >
+                Filial Puerto Maldonado (07:15-15:00)
+              </option>
+              <option
+                value="Filial Santo Tomás (Sector Accopampa - 07:15 a 15:00)"
+              >
+                Filial Santo Tomás (07:15-15:00)
+              </option>
+              <option
+                value="Filial Espinar (Av. Circunvalación S/N - 07:15 a 15:00)"
+              >
+                Filial Espinar (07:15-15:00)
+              </option>
+              <option
+                value="Filial Yanaoca (Av. Túpac Amaru S/N - 07:15 a 15:00)"
+              >
+                Filial Yanaoca (07:15-15:00)
+              </option>
+              <option
+                value="Filial Andahuaylas (Jr. Los Girasoles S/N - 07:15 a 15:00)"
+              >
+                Filial Andahuaylas (07:15-15:00)
+              </option>
+            </select>
+            <p
+              id="sedeScheduleInfo"
+              class="text-[11px] text-slate-500 leading-snug"
+            >
+              Atención presencial: Av. de la Cultura N° 733 (Lunes a Viernes
+              07:15 a 14:45) · Canal virtual 24/7.
+            </p>
+          </div>
+        </div>
+
+        <!-- TEAM CREDITS FOOTER -->
+        <div
+          class="pt-4 border-t border-slate-200 mt-4 text-[11px] text-slate-500 space-y-1"
+        >
+          <p class="font-bold text-slate-700">
+            Desarrollo de Software I · 2026-2
+          </p>
+          <p>• Adriel A. Llactahuamani Ayala</p>
+          <p>• Alvaro Alonso Ayte Noa</p>
+          <p>• Gabriel Caleb Suca Hilares</p>
+        </div>
+      </aside>
+
+      <!-- MAIN CONTENT AREA -->
+      <main id="contenido" tabindex="-1" class="flex-1 min-w-0 space-y-5">
+        <!-- ================================================================= -->
+        <!-- VISTA 1: CATÁLOGO INTERACTIVO DEL TUPA Y CALCULADORA DE TASAS     -->
+        <!-- ================================================================= -->
+        <section id="view-catalogo" class="view-panel space-y-4">
+          <div
+            class="bg-white rounded-xl shadow-sm border border-slate-200 p-5"
+          >
+            <div
+              class="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-4 border-b border-slate-100"
+            >
+              <div>
+                <span
+                  class="inline-flex items-center gap-1.5 text-xs font-bold text-rose-800 bg-rose-50 border border-rose-200 px-2.5 py-0.5 rounded-full"
+                >
+                  Mejora OE-02 · Sustituye la lista plana de +130 ítems sin
+                  filtro de PLADDES v2.0.1
+                </span>
+                <h1
+                  class="text-lg sm:text-xl font-extrabold text-slate-900 mt-1"
+                >
+                  Catálogo Interactivo del TUPA UNSAAC y Simulador de Derechos
+                  de Pago
+                </h1>
+                <p class="text-xs text-slate-600 mt-0.5">
+                  Consulta requisitos exactos, plazos legales en días hábiles,
+                  calificación de silencio administrativo (SAP / SAN) y calcula
+                  tarifas variables antes de registrar tu solicitud.
+                </p>
+              </div>
+              <div class="flex items-center gap-2 shrink-0">
+                <button
+                  id="btnOpenFormRepo"
+                  type="button"
+                  class="px-3 py-2 rounded-lg text-xs font-semibold bg-slate-100 hover:bg-slate-200 text-slate-800 border border-slate-300 transition"
+                >
+                  📄 Sección N° 3: Formularios Oficiales
+                </button>
+              </div>
+            </div>
+
+            <!-- FILTERS BAR -->
+            <div
+              class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 pt-4"
+            >
+              <div class="sm:col-span-2">
+                <label
+                  for="tupaSearchInput"
+                  class="block text-xs font-semibold text-slate-700 mb-1"
+                  >Buscar por código TUPA (PA/SE), nombre o requisito</label
+                >
+                <input
+                  id="tupaSearchInput"
+                  type="text"
+                  placeholder="Ej. SE510073ED, Tercio superior, Bachiller, Convalidación, Carné..."
+                  class="w-full text-xs border border-slate-300 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-rose-800"
+                />
+              </div>
+              <div>
+                <label
+                  for="tupaSectionFilter"
+                  class="block text-xs font-semibold text-slate-700 mb-1"
+                  >Sección del TUPA Oficial</label
+                >
+                <select
+                  id="tupaSectionFilter"
+                  class="w-full text-xs border border-slate-300 rounded-lg px-3 py-2 bg-white"
+                >
+                  <option value="ALL">Todas las secciones (107 ítems)</option>
+                  <option value="PA">
+                    Sección 1: Procedimientos Administrativos (PA)
+                  </option>
+                  <option value="SE">
+                    Sección 2: Servicios en Exclusividad (SE)
+                  </option>
+                  <option value="REC">
+                    Recursos Impugnatorios (Ley 27444)
+                  </option>
+                </select>
+              </div>
+              <div>
+                <label
+                  for="tupaCalifFilter"
+                  class="block text-xs font-semibold text-slate-700 mb-1"
+                  >Calificación / Silencio Legal</label
+                >
+                <select
+                  id="tupaCalifFilter"
+                  class="w-full text-xs border border-slate-300 rounded-lg px-3 py-2 bg-white"
+                >
+                  <option value="ALL">Todas las calificaciones</option>
+                  <option value="Automática">Aprobación Automática</option>
+                  <option value="SAP">
+                    Silencio Administrativo Positivo (SAP)
+                  </option>
+                  <option value="SAN">
+                    Silencio Administrativo Negativo (SAN)
+                  </option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <!-- TUPA CARDS GRID -->
+          <div
+            id="tupaCardsGrid"
+            class="grid grid-cols-1 md:grid-cols-2 gap-4"
+          ></div>
+        </section>
+
+        <!-- ================================================================= -->
+        <!-- VISTA 2: ASISTENTE UNIFICADO DE REGISTRO GUIADO (3 PASOS)         -->
+        <!-- ================================================================= -->
+        <section id="view-registro" class="view-panel hidden space-y-4">
+          <div
+            class="bg-white rounded-xl shadow-sm border border-slate-200 p-5"
+          >
+            <div
+              class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-4 border-b border-slate-100"
+            >
+              <div>
+                <span
+                  class="inline-flex items-center gap-1.5 text-xs font-bold text-emerald-800 bg-emerald-50 border border-emerald-200 px-2.5 py-0.5 rounded-full"
+                >
+                  Mejora OE-01, OE-03 y OE-05 · Unifica formulario público e
+                  interno y elimina "CARRERA FANTASMA2" y "Archivo Físico"
+                </span>
+                <h2 class="text-lg font-extrabold text-slate-900 mt-1">
+                  Registro Guiado de Trámite TUPA con Enrutamiento Automático
+                </h2>
+              </div>
+              <div class="text-xs text-slate-500 font-medium">
+                Fecha del servidor:
+                <span class="font-bold text-slate-800">26/10/2026</span>
+                (Dinámica)
+              </div>
+            </div>
+
+            <!-- STEPPER INDICATOR -->
+            <div class="grid grid-cols-3 gap-2 my-4">
+              <button
+                type="button"
+                data-step="1"
+                class="reg-step-indicator flex items-center gap-2 p-2.5 rounded-lg border text-left transition step-active"
+              >
+                <span
+                  class="w-6 h-6 rounded-full bg-white/20 flex items-center justify-center font-bold text-xs shrink-0"
+                  >1</span
+                >
+                <div class="truncate">
+                  <div class="text-xs font-bold truncate">
+                    Solicitante y Sede
+                  </div>
+                  <div class="text-[10px] opacity-85 truncate">
+                    Catálogos normalizados
+                  </div>
+                </div>
+              </button>
+              <button
+                type="button"
+                data-step="2"
+                class="reg-step-indicator flex items-center gap-2 p-2.5 rounded-lg border border-slate-200 bg-slate-50 text-slate-600 text-left transition"
+              >
+                <span
+                  class="w-6 h-6 rounded-full bg-slate-200 text-slate-700 flex items-center justify-center font-bold text-xs shrink-0"
+                  >2</span
+                >
+                <div class="truncate">
+                  <div class="text-xs font-bold truncate">
+                    Requisitos TUPA y Pago
+                  </div>
+                  <div class="text-[10px] opacity-85 truncate">
+                    Carga individual validada
+                  </div>
+                </div>
+              </button>
+              <button
+                type="button"
+                data-step="3"
+                class="reg-step-indicator flex items-center gap-2 p-2.5 rounded-lg border border-slate-200 bg-slate-50 text-slate-600 text-left transition"
+              >
+                <span
+                  class="w-6 h-6 rounded-full bg-slate-200 text-slate-700 flex items-center justify-center font-bold text-xs shrink-0"
+                  >3</span
+                >
+                <div class="truncate">
+                  <div class="text-xs font-bold truncate">
+                    Confirmación y Ruta
+                  </div>
+                  <div class="text-[10px] opacity-85 truncate">
+                    Cargo digital con QR
+                  </div>
+                </div>
+              </button>
+            </div>
+
+            <!-- STEP 1: DATOS DEL SOLICITANTE Y SEDE -->
+            <div id="regStep1Panel" class="space-y-4 pt-2">
+              <div
+                class="p-3.5 rounded-xl bg-amber-50/80 border border-amber-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3"
+              >
+                <div class="text-xs text-amber-900">
+                  <strong>Autocompletado Institucional:</strong> Prueba buscar
+                  los códigos de los integrantes del equipo (<code
+                    class="font-bold"
+                    >231453</code
+                  >
+                  Adriel, <code class="font-bold">231454</code> Alvaro,
+                  <code class="font-bold">231455</code> Gabriel) para precargar
+                  sus datos reales sin errores.
+                </div>
+                <div class="flex gap-1.5 shrink-0">
+                  <button
+                    type="button"
+                    data-fillcode="231453"
+                    class="quick-fill-btn px-2.5 py-1 rounded bg-white border border-amber-300 text-xs font-semibold text-amber-900 hover:bg-amber-100"
+                  >
+                    Adriel (231453)
+                  </button>
+                  <button
+                    type="button"
+                    data-fillcode="231454"
+                    class="quick-fill-btn px-2.5 py-1 rounded bg-white border border-amber-300 text-xs font-semibold text-amber-900 hover:bg-amber-100"
+                  >
+                    Alvaro (231454)
+                  </button>
+                  <button
+                    type="button"
+                    data-fillcode="231455"
+                    class="quick-fill-btn px-2.5 py-1 rounded bg-white border border-amber-300 text-xs font-semibold text-amber-900 hover:bg-amber-100"
+                  >
+                    Gabriel (231455)
+                  </button>
+                </div>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+                <div>
+                  <label
+                    for="regTipoUsuario"
+                    class="block text-xs font-semibold text-slate-700 mb-1"
+                    >Tipo de Solicitante</label
+                  >
+                  <select
+                    id="regTipoUsuario"
+                    class="w-full text-xs border border-slate-300 rounded-lg px-3 py-2 bg-white"
+                  >
+                    <option value="Estudiante Pregrado">
+                      Estudiante de Pregrado
+                    </option>
+                    <option value="Egresado / Bachiller">
+                      Egresado / Bachiller
+                    </option>
+                    <option value="Estudiante Posgrado">
+                      Estudiante de Posgrado (Maestría/Doctorado)
+                    </option>
+                    <option value="Docente / Administrativo">
+                      Docente / Personal Administrativo
+                    </option>
+                    <option value="Público Externo">
+                      Ciudadano / Público Externo
+                    </option>
+                  </select>
+                </div>
+
+                <div>
+                  <label
+                    for="regCodigoInput"
+                    class="block text-xs font-semibold text-slate-700 mb-1"
+                    >Código Universitario / DNI</label
+                  >
+                  <div class="flex gap-1.5">
+                    <input
+                      id="regCodigoInput"
+                      type="text"
+                      value="231453"
+                      class="w-full text-xs border border-slate-300 rounded-lg px-3 py-2 font-semibold"
+                    />
+                    <button
+                      id="btnBuscarCodigo"
+                      type="button"
+                      class="px-3 py-2 rounded-lg bg-rose-900 text-white text-xs font-semibold hover:bg-rose-800 shrink-0"
+                    >
+                      Validar
+                    </button>
+                  </div>
+                </div>
+
+                <div>
+                  <label
+                    for="regNombresInput"
+                    class="block text-xs font-semibold text-slate-700 mb-1"
+                    >Apellidos y Nombres (Validado)</label
+                  >
+                  <input
+                    id="regNombresInput"
+                    type="text"
+                    value="LLACTAHUAMANI AYALA, ADRIEL ALFREDO"
+                    readonly
+                    class="w-full text-xs border border-slate-200 rounded-lg px-3 py-2 bg-slate-100 font-semibold text-slate-700"
+                  />
+                </div>
+
+                <div>
+                  <label
+                    for="regFacultadSelect"
+                    class="block text-xs font-semibold text-slate-700 mb-1"
+                    >Facultad (Catálogo Normalizado)</label
+                  >
+                  <select
+                    id="regFacultadSelect"
+                    class="w-full text-xs border border-slate-300 rounded-lg px-3 py-2 bg-white"
+                  >
+                    <option
+                      value="Facultad de Ingeniería Eléctrica, Electrónica, Informática y Mecánica"
+                    >
+                      Facultad de Ing. Eléctrica, Electrónica, Informática y
+                      Mecánica
+                    </option>
+                    <option value="Facultad de Derecho y Ciencias Sociales">
+                      Facultad de Derecho y Ciencias Sociales
+                    </option>
+                    <option
+                      value="Facultad de Ciencias de la Salud (Medicina Humana)"
+                    >
+                      Facultad de Ciencias de la Salud (Medicina Humana)
+                    </option>
+                    <option
+                      value="Facultad de Ciencias Administrativas, Contables, Económicas y Turismo"
+                    >
+                      Facultad de Ciencias Administrativas, Contables,
+                      Económicas y Turismo
+                    </option>
+                    <option
+                      value="Facultad de Educación y Ciencias de la Comunicación"
+                    >
+                      Facultad de Educación y Ciencias de la Comunicación
+                    </option>
+                    <option value="Escuela de Posgrado UNSAAC">
+                      Escuela de Posgrado UNSAAC
+                    </option>
+                  </select>
+                </div>
+
+                <div>
+                  <label
+                    for="regEscuelaSelect"
+                    class="block text-xs font-semibold text-slate-700 mb-1"
+                    >Escuela Profesional (Sin registros fantasma)</label
+                  >
+                  <select
+                    id="regEscuelaSelect"
+                    class="w-full text-xs border border-slate-300 rounded-lg px-3 py-2 bg-white"
+                  >
+                    <option value="Ingeniería Informática y de Sistemas">
+                      Ingeniería Informática y de Sistemas
+                    </option>
+                    <option value="Ingeniería Eléctrica">
+                      Ingeniería Eléctrica
+                    </option>
+                    <option value="Ingeniería Electrónica">
+                      Ingeniería Electrónica
+                    </option>
+                    <option value="Ingeniería Mecánica">
+                      Ingeniería Mecánica
+                    </option>
+                    <option value="Derecho">Derecho</option>
+                    <option value="Medicina Humana">Medicina Humana</option>
+                    <option value="Contabilidad">Contabilidad</option>
+                  </select>
+                </div>
+
+                <div>
+                  <label
+                    for="regSedeSelect"
+                    class="block text-xs font-semibold text-slate-700 mb-1"
+                    >Sede / Filial de Presentación (Sección 4 TUPA)</label
+                  >
+                  <select
+                    id="regSedeSelect"
+                    class="w-full text-xs border border-slate-300 rounded-lg px-3 py-2 bg-white"
+                  >
+                    <option value="Ciudad Universitaria - Cusco">
+                      Ciudad Universitaria — Cusco (Av. de la Cultura 733)
+                    </option>
+                    <option value="Paraninfo Universitario - Posgrado">
+                      Paraninfo Universitario — Escuela de Posgrado
+                    </option>
+                    <option value="Filial Sicuani">
+                      Filial Sicuani (Canchis)
+                    </option>
+                    <option value="Filial Puerto Maldonado">
+                      Filial Puerto Maldonado (Tambopata)
+                    </option>
+                    <option value="Filial Santo Tomás">
+                      Filial Santo Tomás (Chumbivilcas)
+                    </option>
+                    <option value="Filial Espinar">Filial Espinar</option>
+                    <option value="Filial Yanaoca">
+                      Filial Yanaoca (Canas)
+                    </option>
+                    <option value="Filial Andahuaylas">
+                      Filial Andahuaylas (Apurímac)
+                    </option>
+                  </select>
+                </div>
+
+                <div>
+                  <label
+                    for="regCorreoInput"
+                    class="block text-xs font-semibold text-slate-700 mb-1"
+                    >Correo Institucional para Notificaciones</label
+                  >
+                  <input
+                    id="regCorreoInput"
+                    type="email"
+                    value="231453@unsaac.edu.pe"
+                    class="w-full text-xs border border-slate-300 rounded-lg px-3 py-2"
+                  />
+                </div>
+
+                <div>
+                  <label
+                    for="regCelularInput"
+                    class="block text-xs font-semibold text-slate-700 mb-1"
+                    >Teléfono Móvil (Alertas SMS/WhatsApp)</label
+                  >
+                  <input
+                    id="regCelularInput"
+                    type="text"
+                    value="984251090"
+                    class="w-full text-xs border border-slate-300 rounded-lg px-3 py-2"
+                  />
+                </div>
+
+                <div class="flex items-end">
+                  <label
+                    class="flex items-center gap-2 text-xs text-slate-700 bg-slate-50 p-2.5 rounded-lg border border-slate-200 w-full cursor-pointer"
+                  >
+                    <input
+                      id="regAutorizoCheck"
+                      type="checkbox"
+                      checked
+                      class="rounded text-rose-900 focus:ring-rose-800"
+                    />
+                    <span
+                      >Autorizo notificación electrónica conforme al TUO de la
+                      Ley N° 27444.</span
+                    >
+                  </label>
+                </div>
+              </div>
+
+              <div class="flex justify-end pt-3 border-t border-slate-100">
+                <button
+                  id="btnToStep2"
+                  type="button"
+                  class="px-5 py-2.5 rounded-lg bg-rose-900 text-white text-xs font-bold hover:bg-rose-800 transition shadow-sm"
+                >
+                  Continuar al Paso 2: Requisitos TUPA →
+                </button>
+              </div>
+            </div>
+
+            <!-- STEP 2: SELECCIÓN DE PROCEDIMIENTO TUPA, REQUISITOS INDIVIDUALES Y PAGO -->
+            <div id="regStep2Panel" class="hidden space-y-4 pt-2">
+              <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
+                <div class="lg:col-span-2">
+                  <label
+                    for="regProcSelect"
+                    class="block text-xs font-semibold text-slate-700 mb-1"
+                    >Procedimiento o Servicio Oficial del TUPA UNSAAC</label
+                  >
+                  <select
+                    id="regProcSelect"
+                    class="w-full text-xs border border-slate-300 rounded-lg px-3 py-2.5 bg-white font-semibold text-slate-800"
+                  ></select>
+                </div>
+                <div
+                  class="bg-slate-50 p-3 rounded-xl border border-slate-200 flex flex-col justify-center"
+                >
+                  <div class="text-[11px] text-slate-500 font-semibold">
+                    Enrutamiento Oficial TUPA Automático:
+                  </div>
+                  <div
+                    id="regAutoRouteText"
+                    class="text-xs font-bold text-rose-950 mt-0.5"
+                  ></div>
+                  <div
+                    id="regAutoPlazoText"
+                    class="text-[11px] text-emerald-700 font-semibold mt-0.5"
+                  ></div>
+                </div>
+              </div>
+
+              <!-- CALCULADORA DINÁMICA SI EL TRÁMITE ES VARIABLE -->
+              <div
+                id="regVariableFeeBox"
+                class="hidden p-3.5 rounded-xl bg-amber-50 border border-amber-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3"
+              >
+                <div>
+                  <div
+                    class="text-xs font-bold text-amber-950"
+                    id="regVarLabel"
+                  >
+                    Cálculo de tarifa escalonada según el TUPA:
+                  </div>
+                  <p class="text-[11px] text-amber-800" id="regVarHint"></p>
+                </div>
+                <div class="flex items-center gap-2 shrink-0">
+                  <label
+                    for="regVarQtyInput"
+                    class="text-xs font-semibold text-amber-950"
+                    >Cantidad:</label
+                  >
+                  <input
+                    id="regVarQtyInput"
+                    type="number"
+                    min="1"
+                    max="12"
+                    value="2"
+                    class="w-16 text-xs border border-amber-400 rounded-lg px-2.5 py-1.5 font-bold text-center bg-white"
+                  />
+                  <span
+                    id="regCalculatedTotalBadge"
+                    class="px-3 py-1.5 rounded-lg bg-amber-900 text-white text-xs font-extrabold"
+                    >S/ 10.00</span
+                  >
+                </div>
+              </div>
+
+              <!-- CONDITIONAL RULE FOR ESPECIALIDADES (DERECHO / MEDICINA) OR CARNÉ -->
+              <div
+                id="regConditionalNoteBox"
+                class="p-3 rounded-xl bg-blue-50 border border-blue-200 text-xs text-blue-900"
+              ></div>
+
+              <!-- INDIVIDUAL REQUIREMENTS CHECKLIST (REPLACES 'ARCHIVO FÍSICO') -->
+              <div class="space-y-2.5">
+                <div class="flex items-center justify-between">
+                  <h3
+                    class="text-xs font-bold uppercase tracking-wider text-slate-700"
+                  >
+                    Casillas de Carga Individual por Requisito TUPA (Reemplaza
+                    el campo único "Archivo Físico")
+                  </h3>
+                  <button
+                    id="btnSimulateAllUploads"
+                    type="button"
+                    class="text-xs font-bold text-rose-800 hover:underline"
+                  >
+                    ⚡ Autocompletar y validar todos los requisitos de prueba
+                  </button>
+                </div>
+                <div id="regRequirementsList" class="space-y-2"></div>
+              </div>
+
+              <!-- INTEGRATED PAYMENT VALIDATION -->
+              <div
+                id="regPaymentSection"
+                class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-3"
+              >
+                <div
+                  class="flex flex-col sm:flex-row sm:items-center justify-between gap-2"
+                >
+                  <div>
+                    <h4 class="text-xs font-bold text-slate-800">
+                      Validación Integrada de Derecho de Tramitación (Caja
+                      UNSAAC / Pago en Línea)
+                    </h4>
+                    <p class="text-[11px] text-slate-500">
+                      El pago se verifica dentro del mismo paso, sin enviarte a
+                      botones desconectados fuera del flujo.
+                    </p>
+                  </div>
+                  <span
+                    id="regFeeDisplayBadge"
+                    class="text-sm font-extrabold text-rose-900 bg-rose-50 border border-rose-200 px-3 py-1 rounded-lg"
+                    >Derecho: S/ 15.00</span
+                  >
+                </div>
+                <div
+                  id="regReceiptInputsRow"
+                  class="grid grid-cols-1 sm:grid-cols-3 gap-3"
+                >
+                  <div>
+                    <label
+                      for="regReciboNro"
+                      class="block text-[11px] font-semibold text-slate-600 mb-1"
+                      >N° de Recibo / Operación Caja UNSAAC</label
+                    >
+                    <input
+                      id="regReciboNro"
+                      type="text"
+                      value="REC-2026-88412"
+                      class="w-full text-xs border border-slate-300 rounded-lg px-3 py-1.5 bg-white font-semibold"
+                    />
+                  </div>
+                  <div>
+                    <label
+                      for="regAsuntoInput"
+                      class="block text-[11px] font-semibold text-slate-600 mb-1"
+                      >Sumilla / Detalle Específico de la Petición</label
+                    >
+                    <input
+                      id="regAsuntoInput"
+                      type="text"
+                      value="SOLICITO CONSTANCIA DE TERCIO SUPERIOR SEMESTRE 2026-1"
+                      class="w-full text-xs border border-slate-300 rounded-lg px-3 py-1.5 bg-white"
+                    />
+                  </div>
+                  <div class="flex items-end">
+                    <button
+                      id="btnVerifyReceipt"
+                      type="button"
+                      class="w-full py-1.5 px-3 rounded-lg bg-emerald-700 text-white text-xs font-bold hover:bg-emerald-600 transition"
+                    >
+                      ✓ Comprobante Validado en Caja
+                    </button>
+                  </div>
+                </div>
+              </div>
+
+              <div
+                class="flex items-center justify-between pt-3 border-t border-slate-100"
+              >
+                <button
+                  id="btnBackToStep1"
+                  type="button"
+                  class="px-4 py-2 rounded-lg bg-slate-100 text-slate-700 text-xs font-semibold hover:bg-slate-200"
+                >
+                  ← Volver al Paso 1
+                </button>
+                <button
+                  id="btnToStep3"
+                  type="button"
+                  class="px-5 py-2.5 rounded-lg bg-rose-900 text-white text-xs font-bold hover:bg-rose-800 transition shadow-sm"
+                >
+                  Revisar Resumen y Confirmar Expediente →
+                </button>
+              </div>
+            </div>
+
+            <!-- STEP 3: CONFIRMACIÓN Y GENERACIÓN DE EXPEDIENTE CON CARGO QR -->
+            <div id="regStep3Panel" class="hidden space-y-4 pt-2">
+              <div
+                class="p-4 rounded-xl bg-emerald-50 border border-emerald-200 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3"
+              >
+                <div>
+                  <span
+                    class="text-[11px] font-extrabold uppercase tracking-wider text-emerald-800 bg-emerald-100 px-2 py-0.5 rounded"
+                    >Listo para Envío Oficial</span
+                  >
+                  <h3 class="text-sm font-extrabold text-emerald-950 mt-1">
+                    Verificación de Completitud Documental y Enrutamiento TUPA
+                  </h3>
+                  <p class="text-xs text-emerald-800">
+                    Todos los requisitos obligatorios del TUPA han sido
+                    validados individualmente. No requiere acudir a ventanilla
+                    física.
+                  </p>
+                </div>
+                <div
+                  class="text-right shrink-0 bg-white px-3 py-2 rounded-lg border border-emerald-200"
+                >
+                  <div class="text-[10px] font-bold text-slate-400 uppercase">
+                    Plazo Máximo Legal
+                  </div>
+                  <div
+                    id="confirmPlazoBadge"
+                    class="text-sm font-extrabold text-emerald-700"
+                  >
+                    3 días hábiles
+                  </div>
+                </div>
+              </div>
+
+              <div
+                id="regConfirmSummaryCard"
+                class="p-4 rounded-xl border border-slate-200 bg-slate-50 grid grid-cols-1 md:grid-cols-2 gap-3 text-xs"
+              ></div>
+
+              <div
+                class="flex items-center justify-between pt-3 border-t border-slate-100"
+              >
+                <button
+                  id="btnBackToStep2"
+                  type="button"
+                  class="px-4 py-2 rounded-lg bg-slate-100 text-slate-700 text-xs font-semibold hover:bg-slate-200"
+                >
+                  ← Modificar Requisitos
+                </button>
+                <button
+                  id="btnSubmitExpediente"
+                  type="button"
+                  class="px-6 py-2.5 rounded-lg bg-emerald-700 text-white text-xs font-extrabold hover:bg-emerald-600 transition shadow"
+                >
+                  ✅ Registrar Expediente y Generar Cargo Digital QR
+                </button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ================================================================= -->
+        <!-- VISTA 3: MIS TRÁMITES Y LÍNEA DE TIEMPO INTERACTIVA (TRACKING)    -->
+        <!-- ================================================================= -->
+        <section id="view-seguimiento" class="view-panel hidden space-y-4">
+          <div
+            class="bg-white rounded-xl shadow-sm border border-slate-200 p-5 space-y-4"
+          >
+            <div
+              class="flex flex-col md:flex-row md:items-center justify-between gap-3 pb-3 border-b border-slate-100"
+            >
+              <div>
+                <span
+                  class="inline-flex items-center gap-1.5 text-xs font-bold text-rose-800 bg-rose-50 border border-rose-200 px-2.5 py-0.5 rounded-full"
+                >
+                  Mejora OE-03 · Unifica "Ver Seguimiento", "Hacer Seguimiento"
+                  y "Mis Trámites" con Semáforo TUPA
+                </span>
+                <h2 class="text-lg font-extrabold text-slate-900 mt-1">
+                  Mis Trámites y Seguimiento en Tiempo Real (Tracking TUPA)
+                </h2>
+                <p class="text-xs text-slate-600">
+                  Busca por cualquier criterio (sin obligarte a saber de memoria
+                  el N° de expediente) y haz clic en un trámite para ver su
+                  Línea de Tiempo.
+                </p>
+              </div>
+              <div class="flex items-center gap-2">
+                <input
+                  id="trackSearchInput"
+                  type="text"
+                  placeholder="Buscar por N° Exp, código TUPA, asunto..."
+                  class="text-xs border border-slate-300 rounded-lg px-3 py-2 w-60 focus:outline-none focus:ring-2 focus:ring-rose-800"
+                />
+                <select
+                  id="trackStatusFilter"
+                  class="text-xs border border-slate-300 rounded-lg px-2.5 py-2 bg-white"
+                >
+                  <option value="ALL">Todos los estados</option>
+                  <option value="OBSERVADO">Con Observación (Subsanar)</option>
+                  <option value="PLAZO VENCIDO">Plazo TUPA Vencido</option>
+                  <option value="EN EVALUACIÓN">
+                    En Evaluación (En plazo)
+                  </option>
+                  <option value="EMITIDO">Resuelto / Emitido</option>
+                </select>
+              </div>
+            </div>
+
+            <!-- EXPEDIENTES TABLE -->
+            <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse text-xs">
+                <thead>
+                  <tr
+                    class="bg-slate-100 text-slate-700 border-b border-slate-200"
+                  >
+                    <th class="py-2.5 px-3 font-bold">N° Expediente</th>
+                    <th class="py-2.5 px-3 font-bold">
+                      Código TUPA / Procedimiento
+                    </th>
+                    <th class="py-2.5 px-3 font-bold">
+                      Ruta Oficial (Receptora → Aprobadora)
+                    </th>
+                    <th class="py-2.5 px-3 font-bold">
+                      Semáforo Plazo Legal TUPA
+                    </th>
+                    <th class="py-2.5 px-3 font-bold">Estado Actual</th>
+                    <th class="py-2.5 px-3 font-bold text-right">Acciones</th>
+                  </tr>
+                </thead>
+                <tbody
+                  id="trackingTableBody"
+                  class="divide-y divide-slate-200"
+                ></tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- SELECTED EXPEDIENTE VISUAL TIMELINE (5 STAGES) -->
+          <div
+            id="timelineDetailCard"
+            class="bg-white rounded-xl shadow-sm border border-slate-200 p-5 space-y-4"
+          ></div>
+        </section>
+
+        <!-- ================================================================= -->
+        <!-- VISTA 4: CENTRO DE NOTIFICACIONES Y SUBSANACIÓN EN LÍNEA          -->
+        <!-- ================================================================= -->
+        <section id="view-notificaciones" class="view-panel hidden space-y-4">
+          <div
+            class="bg-white rounded-xl shadow-sm border border-slate-200 p-5 space-y-4"
+          >
+            <div
+              class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-slate-100"
+            >
+              <div>
+                <span
+                  class="inline-flex items-center gap-1.5 text-xs font-bold text-amber-800 bg-amber-50 border border-amber-200 px-2.5 py-0.5 rounded-full"
+                >
+                  Mejora OE-04 y OE-05 · Reemplaza la bandeja vacía de la
+                  Captura 6 y permite subsanar sin ir a ventanilla
+                </span>
+                <h2 class="text-lg font-extrabold text-slate-900 mt-1">
+                  Centro de Notificaciones Multicanal y Subsanación Documental
+                </h2>
+                <p class="text-xs text-slate-600">
+                  Alertas automáticas ante cada recepción, derivación,
+                  observación de requisitos o vencimiento de plazo legal del
+                  TUPA.
+                </p>
+              </div>
+              <button
+                id="btnMarkAllRead"
+                type="button"
+                class="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold self-start sm:self-auto"
+              >
+                ✓ Marcar todas como leídas
+              </button>
+            </div>
+
+            <div id="notificationsListContainer" class="space-y-3"></div>
+          </div>
+        </section>
+
+        <!-- ================================================================= -->
+        <!-- VISTA 5: MÓDULO DIGITAL DE RECONSIDERACIÓN Y APELACIÓN            -->
+        <!-- ================================================================= -->
+        <section id="view-recursos" class="view-panel hidden space-y-4">
+          <div
+            class="bg-white rounded-xl shadow-sm border border-slate-200 p-5 space-y-4"
+          >
+            <div class="pb-3 border-b border-slate-100">
+              <span
+                class="inline-flex items-center gap-1.5 text-xs font-bold text-purple-800 bg-purple-50 border border-purple-200 px-2.5 py-0.5 rounded-full"
+              >
+                Nuevo Módulo Normativo · Páginas 81 a 84 del TUPA UNSAAC
+                (PA5100D04B y PA51007450)
+              </span>
+              <h2 class="text-lg font-extrabold text-slate-900 mt-1">
+                Interposición Digital de Recursos Impugnatorios (Ley N° 27444)
+              </h2>
+              <p class="text-xs text-slate-600 mt-0.5">
+                Permite ejercer el derecho de contradicción administrativa
+                frente a actos denegatorios o vencimiento de plazos con Silencio
+                Administrativo Negativo (SAN), dentro de los 15 días hábiles de
+                ley.
+              </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div
+                class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-2"
+              >
+                <div class="flex items-center justify-between">
+                  <span
+                    class="text-xs font-extrabold text-rose-900 bg-rose-100 px-2.5 py-0.5 rounded"
+                    >Código TUPA: PA5100D04B (Pág. 81)</span
+                  >
+                  <span class="text-xs font-bold text-emerald-700"
+                    >Derecho: Gratuito</span
+                  >
+                </div>
+                <h3 class="text-sm font-bold text-slate-900">
+                  Recurso de Reconsideración
+                </h3>
+                <p class="text-xs text-slate-600">
+                  Se interpone ante el
+                  <strong>mismo órgano que dictó la primera resolución</strong>
+                  (Decanato de Facultad, Rectorado o Escuela de Posgrado),
+                  sustentado en <strong>nueva prueba instrumental</strong>.
+                </p>
+                <div class="text-[11px] text-slate-500 pt-1">
+                  • Plazo para presentar: <strong>15 días hábiles</strong> ·
+                  Plazo de resolución: <strong>30 días hábiles (SAP)</strong>.
+                </div>
+              </div>
+
+              <div
+                class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-2"
+              >
+                <div class="flex items-center justify-between">
+                  <span
+                    class="text-xs font-extrabold text-purple-900 bg-purple-100 px-2.5 py-0.5 rounded"
+                    >Código TUPA: PA51007450 (Pág. 83)</span
+                  >
+                  <span class="text-xs font-bold text-emerald-700"
+                    >Derecho: Gratuito</span
+                  >
+                </div>
+                <h3 class="text-sm font-bold text-slate-900">
+                  Recurso de Apelación
+                </h3>
+                <p class="text-xs text-slate-600">
+                  Se interpone cuando la impugnación se sustenta en diferente
+                  interpretación de pruebas o cuestiones de puro derecho,
+                  elevándose al
+                  <strong
+                    >Consejo Universitario, VRAC o Tribunal de
+                    Transparencia</strong
+                  >.
+                </p>
+                <div class="text-[11px] text-slate-500 pt-1">
+                  • Plazo para presentar: <strong>15 días hábiles</strong> ·
+                  Plazo de resolución: <strong>30 días hábiles (SAP)</strong>.
+                </div>
+              </div>
+            </div>
+
+            <div class="p-4 rounded-xl border border-slate-200 space-y-3">
+              <h3
+                class="text-xs font-bold uppercase tracking-wider text-slate-700"
+              >
+                Formulario Digital de Impugnación Vinculado a Expediente
+              </h3>
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                <div>
+                  <label
+                    for="recExpSelect"
+                    class="block text-xs font-semibold text-slate-700 mb-1"
+                    >Expediente a Impugnar / Reclamar</label
+                  >
+                  <select
+                    id="recExpSelect"
+                    class="w-full text-xs border border-slate-300 rounded-lg px-3 py-2 bg-white"
+                  ></select>
+                </div>
+                <div>
+                  <label
+                    for="recTipoSelect"
+                    class="block text-xs font-semibold text-slate-700 mb-1"
+                    >Procedimiento Impugnatorio TUPA</label
+                  >
+                  <select
+                    id="recTipoSelect"
+                    class="w-full text-xs border border-slate-300 rounded-lg px-3 py-2 bg-white"
+                  >
+                    <option value="PA5100D04B — Recurso de Reconsideración">
+                      PA5100D04B — Recurso de Reconsideración (Nueva prueba)
+                    </option>
+                    <option value="PA51007450 — Recurso de Apelación">
+                      PA51007450 — Recurso de Apelación (Superior jerárquico)
+                    </option>
+                    <option
+                      value="INVOCACIÓN SAP — Declaración Jurada de Silencio Positivo"
+                    >
+                      Invocación de Silencio Administrativo Positivo (SAP
+                      vencido)
+                    </option>
+                  </select>
+                </div>
+                <div>
+                  <label
+                    for="recAutoridadInput"
+                    class="block text-xs font-semibold text-slate-700 mb-1"
+                    >Autoridad Competente Según TUPA</label
+                  >
+                  <input
+                    id="recAutoridadInput"
+                    type="text"
+                    readonly
+                    value="Decanato de la Facultad / Consejo Universitario"
+                    class="w-full text-xs border border-slate-200 rounded-lg px-3 py-2 bg-slate-100 font-semibold text-slate-700"
+                  />
+                </div>
+              </div>
+              <div>
+                <label
+                  for="recFundamentoInput"
+                  class="block text-xs font-semibold text-slate-700 mb-1"
+                  >Fundamento de Hecho y de Derecho (Art. 219 / 220 TUO Ley N°
+                  27444)</label
+                >
+                <textarea
+                  id="recFundamentoInput"
+                  rows="2"
+                  class="w-full text-xs border border-slate-300 rounded-lg px-3 py-2"
+                  placeholder="Exponga el sustento o indique la nueva prueba adjunta..."
+                >
+Habiendo transcurrido en exceso el plazo legal de 3 días hábiles establecido en el código SE510073ED del TUPA UNSAAC sin pronunciamiento de la unidad orgánica, solicito la atención prioritaria y emisión inmediata del documento.</textarea
+                >
+              </div>
+              <div class="flex justify-end">
+                <button
+                  id="btnSubmitRecurso"
+                  type="button"
+                  class="px-4 py-2 rounded-lg bg-rose-900 text-white text-xs font-bold hover:bg-rose-800 transition"
+                >
+                  ⚖️ Registrar Recurso y Notificar a Instancia Superior
+                </button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ================================================================= -->
+        <!-- VISTA 6: BANDEJA ADMINISTRATIVA (UTD / FACULTADES) Y ESTADÍSTICAS -->
+        <!-- ================================================================= -->
+        <section id="view-admin" class="view-panel hidden space-y-4">
+          <div
+            class="bg-white rounded-xl shadow-sm border border-slate-200 p-5 space-y-4"
+          >
+            <div
+              class="flex flex-col md:flex-row md:items-center justify-between gap-3 pb-3 border-b border-slate-100"
+            >
+              <div>
+                <span
+                  class="inline-flex items-center gap-1.5 text-xs font-bold text-rose-800 bg-rose-50 border border-rose-200 px-2.5 py-0.5 rounded-full"
+                >
+                  Mejora OE-06 y OE-07 · Panel de Control para Oficinas
+                  Administrativas y Reportes Estadísticos
+                </span>
+                <h2 class="text-lg font-extrabold text-slate-900 mt-1">
+                  Panel de Control Administrativo Multi-Oficina y Cumplimiento
+                  TUPA
+                </h2>
+                <p class="text-xs text-slate-600">
+                  Prioriza automáticamente los expedientes según el semáforo de
+                  vencimiento legal del TUPA y permite validar, observar o
+                  emitir resoluciones en 1 clic.
+                </p>
+              </div>
+              <div class="flex items-center gap-2">
+                <label
+                  for="adminOfficeFilter"
+                  class="text-xs font-semibold text-slate-600"
+                  >Unidad Orgánica:</label
+                >
+                <select
+                  id="adminOfficeFilter"
+                  class="text-xs border border-slate-300 rounded-lg px-2.5 py-1.5 bg-white font-semibold"
+                >
+                  <option value="ALL">Todas las Unidades UNSAAC</option>
+                  <option value="UTD - Unidad de Trámite Documentario">
+                    UTD - Unidad de Trámite Documentario
+                  </option>
+                  <option value="Decanato de la Facultad">
+                    Decanato de Facultad (Mesas de Partes)
+                  </option>
+                  <option
+                    value="Dirección de Registro y Servicios Académicos (DRSA)"
+                  >
+                    DRSA (Carné / Sílabos)
+                  </option>
+                  <option value="Centro de Cómputo">Centro de Cómputo</option>
+                  <option value="Dirección Escuela de Posgrado">
+                    Escuela de Posgrado (Paraninfo)
+                  </option>
+                </select>
+              </div>
+            </div>
+
+            <!-- KPI SUMMARY CARDS -->
+            <div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
+              <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
+                <div class="text-[11px] font-bold text-slate-500 uppercase">
+                  Total Expedientes Activos
+                </div>
+                <div
+                  id="kpiTotalExp"
+                  class="text-2xl font-extrabold text-slate-900 mt-1"
+                >
+                  3
+                </div>
+                <div class="text-[11px] text-emerald-700 font-medium mt-0.5">
+                  100% con código TUPA PA/SE
+                </div>
+              </div>
+              <div class="p-3.5 rounded-xl bg-rose-50 border border-rose-200">
+                <div class="text-[11px] font-bold text-rose-800 uppercase">
+                  Plazo Legal Vencido / Alerta SAP
+                </div>
+                <div
+                  id="kpiOverdueExp"
+                  class="text-2xl font-extrabold text-rose-900 mt-1"
+                >
+                  1
+                </div>
+                <div class="text-[11px] text-rose-700 font-medium mt-0.5">
+                  Requiere atención inmediata
+                </div>
+              </div>
+              <div class="p-3.5 rounded-xl bg-amber-50 border border-amber-200">
+                <div class="text-[11px] font-bold text-amber-800 uppercase">
+                  Observados (En Subsanación)
+                </div>
+                <div
+                  id="kpiObservedExp"
+                  class="text-2xl font-extrabold text-amber-900 mt-1"
+                >
+                  1
+                </div>
+                <div class="text-[11px] text-amber-700 font-medium mt-0.5">
+                  Notificados al correo del alumno
+                </div>
+              </div>
+              <div
+                class="p-3.5 rounded-xl bg-emerald-50 border border-emerald-200"
+              >
+                <div class="text-[11px] font-bold text-emerald-800 uppercase">
+                  Tiempo Promedio con Mejora
+                </div>
+                <div class="text-2xl font-extrabold text-emerald-900 mt-1">
+                  2.4 días
+                </div>
+                <div class="text-[11px] text-emerald-700 font-medium mt-0.5">
+                  Dentro del estándar TUPA
+                </div>
+              </div>
+            </div>
+
+            <!-- ADMIN OPERATOR INBOX TABLE -->
+            <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse text-xs">
+                <thead>
+                  <tr class="bg-slate-800 text-white">
+                    <th class="py-2.5 px-3 font-bold rounded-tl-lg">
+                      Expediente / Solicitante
+                    </th>
+                    <th class="py-2.5 px-3 font-bold">Procedimiento TUPA</th>
+                    <th class="py-2.5 px-3 font-bold">
+                      Oficina Actual / Destino
+                    </th>
+                    <th class="py-2.5 px-3 font-bold">Plazo TUPA y Silencio</th>
+                    <th class="py-2.5 px-3 font-bold">Estado</th>
+                    <th class="py-2.5 px-3 font-bold text-right rounded-tr-lg">
+                      Acciones de Operador Administrativo
+                    </th>
+                  </tr>
+                </thead>
+                <tbody
+                  id="adminInboxTableBody"
+                  class="divide-y divide-slate-200"
+                ></tbody>
+              </table>
+            </div>
+
+            <!-- CHARTS SECTION (OE-07 REPORTES Y ESTADÍSTICAS) -->
+            <div
+              class="grid grid-cols-1 lg:grid-cols-2 gap-4 pt-3 border-t border-slate-100"
+            >
+              <div
+                class="p-4 rounded-xl border border-slate-200 bg-slate-50/60"
+              >
+                <h3 class="text-xs font-bold text-slate-800 mb-2">
+                  📊 Trámites Procesados por Unidad Orgánica vs. Plazo Legal
+                  TUPA
+                </h3>
+                <div class="relative h-64">
+                  <canvas id="officeChartCanvas"></canvas>
+                </div>
+              </div>
+              <div
+                class="p-4 rounded-xl border border-slate-200 bg-slate-50/60"
+              >
+                <h3 class="text-xs font-bold text-slate-800 mb-2">
+                  📈 Distribución de Expedientes por Calificación TUPA y Estado
+                </h3>
+                <div class="relative h-64">
+                  <canvas id="statusChartCanvas"></canvas>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- MODAL 1: SUBSANACIÓN DOCUMENTAL EN LÍNEA                              -->
+    <!-- ===================================================================== -->
+    <div
+      id="modalSubsanar"
+      class="fixed inset-0 bg-slate-900/60 backdrop-blur-xs z-50 hidden items-center justify-center p-4"
+    >
+      <div
+        class="bg-white rounded-2xl shadow-xl border border-slate-200 max-w-lg w-full p-5 space-y-4"
+      >
+        <div
+          class="flex items-start justify-between gap-3 border-b border-slate-100 pb-3"
+        >
+          <div>
+            <span
+              class="text-[11px] font-bold uppercase px-2 py-0.5 rounded bg-amber-100 text-amber-900"
+              >Subsanación en Línea · Sin perder N° de Expediente</span
+            >
+            <h3
+              id="subModalTitle"
+              class="text-base font-extrabold text-slate-900 mt-1"
+            >
+              Subsanar Requisito Observado
+            </h3>
+          </div>
+          <button
+            id="btnCloseSubModal"
+            type="button"
+            class="text-slate-400 hover:text-slate-700 text-sm font-bold px-2 py-1"
+          >
+            ✕
+          </button>
+        </div>
+
+        <div
+          class="p-3.5 rounded-xl bg-amber-50 border border-amber-200 text-xs space-y-1.5"
+        >
+          <div class="font-bold text-amber-950">
+            Detalle de la Observación emitida por la Unidad Evaluadora:
+          </div>
+          <p id="subModalObsText" class="text-amber-900"></p>
+        </div>
+
+        <div class="space-y-2 text-xs">
+          <label
+            for="subModalFileInput"
+            class="block font-semibold text-slate-700"
+            >Seleccionar archivo corregido (PDF / JPG validado):</label
+          >
+          <input
+            id="subModalFileInput"
+            type="text"
+            value="Documento_Subsanado_Firmado_231453.pdf (Validado - 420 KB)"
+            class="w-full border border-slate-300 rounded-lg px-3 py-2 font-medium bg-slate-50"
+          />
+          <label
+            for="subModalComment"
+            class="block font-semibold text-slate-700 mt-2"
+            >Nota de descargo del estudiante:</label
+          >
+          <textarea
+            id="subModalComment"
+            rows="2"
+            class="w-full border border-slate-300 rounded-lg px-3 py-2"
+          >
+Adjunto el documento corregido y legible conforme a los requisitos del TUPA UNSAAC.</textarea
+          >
+        </div>
+
+        <div class="flex justify-end gap-2 pt-2 border-t border-slate-100">
+          <button
+            id="btnCancelSubModal"
+            type="button"
+            class="px-4 py-2 rounded-lg bg-slate-100 text-slate-700 text-xs font-semibold hover:bg-slate-200"
+          >
+            Cancelar
+          </button>
+          <button
+            id="btnConfirmSubsanar"
+            type="button"
+            class="px-4 py-2 rounded-lg bg-emerald-700 text-white text-xs font-bold hover:bg-emerald-600"
+          >
+            📤 Subir Archivo Subsanado y Reactivar Trámite
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- MODAL 2: REPOSITORIO DIGITAL DE FORMULARIOS (SECCIÓN N° 3 DEL TUPA)   -->
+    <!-- ===================================================================== -->
+    <div
+      id="modalFormularios"
+      class="fixed inset-0 bg-slate-900/60 backdrop-blur-xs z-50 hidden items-center justify-center p-4"
+    >
+      <div
+        class="bg-white rounded-2xl shadow-xl border border-slate-200 max-w-2xl w-full p-5 space-y-4 max-h-[85vh] flex flex-col"
+      >
+        <div
+          class="flex items-start justify-between gap-3 border-b border-slate-100 pb-3"
+        >
+          <div>
+            <span
+              class="text-[11px] font-bold uppercase px-2 py-0.5 rounded bg-rose-100 text-rose-900"
+              >Solución a la Página 229 en blanco del TUPA Oficial</span
+            >
+            <h3 class="text-base font-extrabold text-slate-900 mt-1">
+              Sección N° 3: Repositorio Digital de Formularios y Declaraciones
+              Juradas
+            </h3>
+          </div>
+          <button
+            id="btnCloseFormRepo"
+            type="button"
+            class="text-slate-400 hover:text-slate-700 text-sm font-bold px-2 py-1"
+          >
+            ✕
+          </button>
+        </div>
+
+        <div class="overflow-y-auto custom-scroll space-y-2.5 pr-1 text-xs">
+          <p class="text-slate-600">
+            En la página 229 del PDF oficial del TUPA UNSAAC, la
+            <strong>Sección N° 3: Formularios</strong> figura vacía y varios
+            procedimientos obligan al estudiante a pedir el Formato N° 1 en
+            ventanilla física. Nuestra plataforma incorpora la autogeneración
+            digital de todos los formatos oficiales:
+          </p>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-1">
+            <div
+              class="p-3 rounded-xl border border-slate-200 bg-slate-50 flex flex-col justify-between gap-2"
+            >
+              <div>
+                <div class="font-bold text-slate-900">
+                  1. Solicitud Dirigida al Rector (FUT UNSAAC)
+                </div>
+                <p class="text-[11px] text-slate-500">
+                  Requisito N° 1 en 95 de los 107 procedimientos del TUPA. Se
+                  prellena con tus datos académicos.
+                </p>
+              </div>
+              <button
+                type="button"
+                data-template="FUT Solicitud dirigida al Rector"
+                class="dl-template-btn px-3 py-1.5 rounded-lg bg-rose-900 text-white font-semibold hover:bg-rose-800 text-center"
+              >
+                Generar y Prellenar Formato
+              </button>
+            </div>
+            <div
+              class="p-3 rounded-xl border border-slate-200 bg-slate-50 flex flex-col justify-between gap-2"
+            >
+              <div>
+                <div class="font-bold text-slate-900">
+                  2. Formato N° 1: Acceso a la Información Pública
+                </div>
+                <p class="text-[11px] text-slate-500">
+                  Código PA5100E965 (Pág. 49 del TUPA) dirigido al Director de
+                  Red de Comunicaciones.
+                </p>
+              </div>
+              <button
+                type="button"
+                data-template="Formato N° 1 Acceso a Información Pública"
+                class="dl-template-btn px-3 py-1.5 rounded-lg bg-rose-900 text-white font-semibold hover:bg-rose-800 text-center"
+              >
+                Generar y Prellenar Formato
+              </button>
+            </div>
+            <div
+              class="p-3 rounded-xl border border-slate-200 bg-slate-50 flex flex-col justify-between gap-2"
+            >
+              <div>
+                <div class="font-bold text-slate-900">
+                  3. Declaración Jurada de No Tener Antecedentes
+                </div>
+                <p class="text-[11px] text-slate-500">
+                  Exigida en Calificación de Título Profesional (PA51008A2B,
+                  PA5100955F y PA5100BF31).
+                </p>
+              </div>
+              <button
+                type="button"
+                data-template="Declaración Jurada de No Antecedentes"
+                class="dl-template-btn px-3 py-1.5 rounded-lg bg-rose-900 text-white font-semibold hover:bg-rose-800 text-center"
+              >
+                Generar y Prellenar Formato
+              </button>
+            </div>
+            <div
+              class="p-3 rounded-xl border border-slate-200 bg-slate-50 flex flex-col justify-between gap-2"
+            >
+              <div>
+                <div class="font-bold text-slate-900">
+                  4. Formato de Matrícula de Curso Dirigido
+                </div>
+                <p class="text-[11px] text-slate-500">
+                  Código PA5100AFC2 (Pág. 15) para visado del Director de
+                  Escuela Profesional.
+                </p>
+              </div>
+              <button
+                type="button"
+                data-template="Formato de Curso Dirigido PA5100AFC2"
+                class="dl-template-btn px-3 py-1.5 rounded-lg bg-rose-900 text-white font-semibold hover:bg-rose-800 text-center"
+              >
+                Generar y Prellenar Formato
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- MODAL 3: COMPARATIVA ANTES (PLADDES v2.0.1) VS AHORA (PROPUESTA v3.0) -->
+    <!-- ===================================================================== -->
+    <div
+      id="modalCompare"
+      class="fixed inset-0 bg-slate-900/60 backdrop-blur-xs z-50 hidden items-center justify-center p-4"
+    >
+      <div
+        class="bg-white rounded-2xl shadow-xl border border-slate-200 max-w-3xl w-full p-5 space-y-4 max-h-[88vh] flex flex-col"
+      >
+        <div
+          class="flex items-start justify-between gap-3 border-b border-slate-100 pb-3"
+        >
+          <div>
+            <span
+              class="text-[11px] font-bold uppercase px-2 py-0.5 rounded bg-amber-100 text-amber-900"
+              >Guía de Sustentación · Entrega Semestral Nro. 01</span
+            >
+            <h3 class="text-base font-extrabold text-slate-900 mt-1">
+              Matriz de Mejoras del Prototipo Dinámico frente a PLADDES v2.0.1
+            </h3>
+          </div>
+          <button
+            id="btnCloseCompare"
+            type="button"
+            class="text-slate-400 hover:text-slate-700 text-sm font-bold px-2 py-1"
+          >
+            ✕
+          </button>
+        </div>
+
+        <div class="overflow-y-auto custom-scroll text-xs space-y-3 pr-1">
+          <table class="w-full border-collapse text-left">
+            <thead>
+              <tr class="bg-rose-900 text-white">
+                <th class="p-2.5 font-bold rounded-tl-lg">
+                  Problema Real en tramite.unsaac.edu.pe
+                </th>
+                <th class="p-2.5 font-bold rounded-tr-lg">
+                  Cómo lo Resuelve este Prototipo Dinámico
+                </th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-200">
+              <tr class="bg-slate-50">
+                <td class="p-2.5">
+                  <strong>1. Sin códigos TUPA ni calculadora:</strong> Lista
+                  plana de +130 trámites sin códigos PA/SE ni cálculo de tarifas
+                  por crédito/asignatura/año.
+                </td>
+                <td class="p-2.5">
+                  <strong>Vista 1 (Catálogo TUPA):</strong> Buscador con códigos
+                  oficiales (PA5100.../SE5100...), plazos legales, silencio
+                  administrativo (SAP/SAN) y calculadora dinámica integrada.
+                </td>
+              </tr>
+              <tr>
+                <td class="p-2.5">
+                  <strong>2. Datos basura en selectores:</strong> Opciones como
+                  <code>"CARRERA FANTASMA2"</code>, <code>"d1"</code> y nombres
+                  de asistentes (<code>"Cotizaciones - Doris"</code>,
+                  <code>"URZULA"</code>).
+                </td>
+                <td class="p-2.5">
+                  <strong>Vista 2 (Paso 1 y 2):</strong> Catálogos normalizados,
+                  autocompletado por código universitario y enrutamiento
+                  automático según la tabla oficial del TUPA.
+                </td>
+              </tr>
+              <tr class="bg-slate-50">
+                <td class="p-2.5">
+                  <strong>3. Formulario interno contradictorio:</strong> Fecha
+                  fija <code>2020-04-06</code> y un solo campo llamado
+                  <code>"Archivo Físico"</code> para subir un comprimido.
+                </td>
+                <td class="p-2.5">
+                  <strong>Vista 2 (Paso 2):</strong> Casillas de carga
+                  individuales por cada requisito obligatorio del TUPA,
+                  validador de fotos 240x288 px (Carné) y reglas para
+                  Derecho/Medicina.
+                </td>
+              </tr>
+              <tr>
+                <td class="p-2.5">
+                  <strong
+                    >4. "Ver" vs "Hacer Seguimiento" y trámites
+                    congelados:</strong
+                  >
+                  El Exp. <code>26042239</code> (Tercio Superior, plazo TUPA: 3
+                  días) lleva >5 meses como <code>PENDIENTE</code>.
+                </td>
+                <td class="p-2.5">
+                  <strong>Vista 3 (Tracking):</strong> Línea de tiempo visual de
+                  5 etapas con semáforo de días hábiles del TUPA y alerta de
+                  Silencio Administrativo.
+                </td>
+              </tr>
+              <tr class="bg-slate-50">
+                <td class="p-2.5">
+                  <strong
+                    >5. "Mis Notificaciones" vacío y sin impugnación:</strong
+                  >
+                  No avisa observaciones ni permite presentar Reconsideración o
+                  Apelación.
+                </td>
+                <td class="p-2.5">
+                  <strong>Vistas 4 y 5:</strong> Centro de notificaciones activo
+                  con botón de Subsanación en Línea y módulo de Reconsideración
+                  (PA5100D04B) y Apelación (PA51007450).
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- TOAST FEEDBACK BANNER -->
+    <div
+      id="toastBanner"
+      class="fixed bottom-4 right-4 z-50 hidden max-w-sm bg-slate-900 text-white px-4 py-3 rounded-xl shadow-lg border border-slate-700 text-xs font-medium flex items-center gap-2.5"
+    >
+      <span id="toastIcon" class="text-base">✅</span>
+      <span id="toastMessage">Acción completada</span>
+    </div>
+
+    <script src="/js/app.js" defer></script>
+    <script src="/js/api-bridge.js" defer></script>
+  </body>
+</html>

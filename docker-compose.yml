@@ -1,0 +1,51 @@
+# Desarrollo local completo:  docker compose up --build     → http://localhost:3000   (docs: /api/docs)
+# phpMyAdmin-like (opcional):  docker compose --profile tools up   → http://localhost:8080 (Adminer)
+services:
+  db:
+    image: mysql:8.4
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: ${DB_ROOT_PASSWORD:-root-dev}
+      MYSQL_DATABASE: ${DB_NAME:-pladdes}
+      MYSQL_USER: ${DB_USER:-pladdes}
+      MYSQL_PASSWORD: ${DB_PASSWORD:-pladdes}
+    # utf8mb4 + permitir crear triggers/funciones con el binlog activo (necesario para las migraciones)
+    command: ["--character-set-server=utf8mb4", "--collation-server=utf8mb4_0900_ai_ci", "--log-bin-trust-function-creators=1"]
+    volumes: [dbdata:/var/lib/mysql]
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "127.0.0.1", "-uroot", "-p${DB_ROOT_PASSWORD:-root-dev}"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  api:
+    build: .
+    restart: unless-stopped
+    depends_on:
+      db: { condition: service_healthy }
+    environment:
+      NODE_ENV: ${NODE_ENV:-development}      # development = demo + login rápido; production = seguro
+      PORT: 3000
+      DB_HOST: db
+      DB_USER: ${DB_USER:-pladdes}
+      DB_PASSWORD: ${DB_PASSWORD:-pladdes}
+      DB_NAME: ${DB_NAME:-pladdes}
+      DB_ALLOW_PUBLIC_KEY: "true"             # red privada de Docker, sin TLS
+      JWT_SECRET: ${JWT_SECRET:-secreto-solo-para-desarrollo-local}
+      ALLOW_DEMO_LOGIN: ${ALLOW_DEMO_LOGIN:-true}
+      SKIP_DEMO: ${SKIP_DEMO:-false}
+      ADMIN_CODIGO: ${ADMIN_CODIGO:-}
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD:-}
+    volumes: [uploads:/data/uploads]
+    ports: ["3000:3000"]
+
+  adminer:
+    image: adminer
+    profiles: ["tools"]
+    depends_on: [db]
+    ports: ["8080:8080"]
+    environment: { ADMINER_DEFAULT_SERVER: db }
+
+volumes:
+  dbdata:
+  uploads:
