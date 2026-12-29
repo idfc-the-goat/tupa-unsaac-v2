@@ -22,7 +22,7 @@
     "test:cov": "jest --runInBand --coverage",
     "test:unit": "jest --runInBand tests/unit",
     "test:db": "jest --runInBand tests/db",
-    "start:prod": "node scripts/migrate.js && node scripts/crear-admin.js && node src/server.js",
+    "start:prod": "node scripts/migrate.js && node scripts/crear-admin.js && node scripts/clave-pruebas.js && node src/server.js",
     "admin:crear": "node scripts/crear-admin.js",
     "db:diccionario": "node scripts/gen-diccionario.js"
   },

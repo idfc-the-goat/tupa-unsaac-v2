@@ -27,7 +27,7 @@
     }
     return data;
   }
-  const falla = (e) => showToast(e.message, '❌');
+  const falla = (e) => (e.status === 401 && token ? cerrarSesion() : showToast(e.message, '❌'));
   const $ = (id) => document.getElementById(id);
 
   function pedirArchivo(accept = '.pdf,.jpg,.jpeg,.png') {
@@ -41,18 +41,55 @@
   }
 
   /* ------------------------------ sesión ------------------------------ */
-  async function iniciarSesion(r) {
-    try {
-      const s = await api('/api/v1/auth/demo', { method: 'POST', json: { rol: r } });
-      token = s.token; rol = s.usuario.rol; sessionStorage.setItem(TOKEN_KEY, token);
-    } catch (e) {
-      // Producción: el acceso demo está deshabilitado -> credenciales reales
-      const codigo = prompt('Código universitario o usuario:');
-      const password = codigo && prompt('Contraseña:');
-      if (!password) throw e;
-      const s = await api('/api/v1/auth/login', { method: 'POST', json: { codigo, password } });
-      token = s.token; rol = s.usuario.rol; sessionStorage.setItem(TOKEN_KEY, token);
-    }
+  function cerrarSesion() { sessionStorage.removeItem(TOKEN_KEY); location.reload(); } // recargar limpia los datos en memoria
+
+  // Ajusta cabecera y menú según el rol que devuelve el servidor
+  function aplicarUsuario(u) {
+    rol = u.rol;
+    const personal = rol !== 'SOLICITANTE';
+    currentRole = personal ? 'admin' : 'student';
+    currentView = personal ? 'admin' : 'catalogo';
+    $('activeUserName').textContent = u.nombres;
+    $('activeUserRole').textContent = personal ? (u.dependencia || rol) : `Estudiante · Cód. ${u.codigo}`;
+    $('activeUserInitials').textContent = u.nombres.split(/[\s,]+/).filter(Boolean).slice(0, 2).map((p) => p[0]).join('').toUpperCase();
+    $('roleStudentBtn').parentElement.classList.add('hidden'); // el rol ya no se elige: viene de la cuenta
+    const ocultas = personal ? ['registro', 'seguimiento', 'recursos'] : ['admin'];
+    document.querySelectorAll('.nav-tab-btn').forEach((b) => { b.style.display = ocultas.includes(b.dataset.view) ? 'none' : ''; }); // switchView reescribe las clases
+  }
+
+  async function entrar(u) {
+    aplicarUsuario(u);
+    await cargarDatos();
+    $('loginOverlay').classList.add('hidden');
+    if (rol === 'SOLICITANTE') await autocompletar(u.codigo);
+  }
+
+  async function mostrarLogin() {
+    $('loginOverlay').classList.remove('hidden');
+    $('loginCodigo').focus();
+    try { $('loginPruebas').classList.toggle('hidden', !(await api('/api/v1/auth/config')).cuentasPrueba); } catch { /* opcional */ }
+  }
+
+  function prepararLogin() {
+    $('btnLogout').addEventListener('click', cerrarSesion);
+    $('loginPruebas').addEventListener('click', (ev) => {
+      const b = ev.target.closest('[data-cuenta]');
+      if (!b) return;
+      $('loginCodigo').value = b.dataset.cuenta; $('loginPassword').focus();
+    });
+    $('loginForm').addEventListener('submit', async (ev) => {
+      ev.preventDefault();
+      const codigo = $('loginCodigo').value.trim(); const password = $('loginPassword').value;
+      $('loginError').textContent = '';
+      if (!codigo || !password) { $('loginError').textContent = 'Completa el usuario y la contraseña.'; return; }
+      $('loginSubmit').disabled = true;
+      try {
+        const s = await api('/api/v1/auth/login', { method: 'POST', json: { codigo, password } });
+        token = s.token; sessionStorage.setItem(TOKEN_KEY, token); $('loginPassword').value = '';
+        await entrar(s.usuario);
+      } catch (e) { $('loginError').textContent = e.message; }
+      finally { $('loginSubmit').disabled = false; }
+    });
   }
 
   /* ------------------------------ carga de datos ------------------------------ */
@@ -182,13 +219,6 @@
   document.addEventListener('change', (e) => { if (e.target.id === 'regProcSelect') Object.keys(bridgeFiles).forEach((k) => delete bridgeFiles[k]); });
   document.addEventListener('click', (e) => { if (e.target.closest('.start-proc-btn')) Object.keys(bridgeFiles).forEach((k) => delete bridgeFiles[k]); });
 
-  // Cambio de rol Solicitante / Operador: el original actualiza la UI; aquí se cambia la sesión
-  document.addEventListener('click', async (e) => {
-    const b = e.target.closest('#roleStudentBtn, #roleAdminBtn');
-    if (!b) return;
-    try { await iniciarSesion(b.id === 'roleAdminBtn' ? 'ADMIN' : 'SOLICITANTE'); await cargarDatos(); } catch (err) { falla(err); }
-  });
-
   // Botón "Cargo QR": se añade al detalle del timeline sin tocar su render
   new MutationObserver(() => {
     const card = $('timelineDetailCard');
@@ -210,12 +240,11 @@
 
   /* ------------------------------ arranque ------------------------------ */
   window.addEventListener('DOMContentLoaded', async () => {
-    try {
-      if (!token) await iniciarSesion('SOLICITANTE');
-      else { rol = (await api('/api/v1/auth/me')).rol; }
-      await cargarDatos();
-    } catch (e) {
-      if (e.status === 401) { sessionStorage.removeItem(TOKEN_KEY); token = null; try { await iniciarSesion('SOLICITANTE'); await cargarDatos(); } catch (e2) { falla(e2); } }
+    prepararLogin();
+    if (!token) return mostrarLogin();
+    try { await entrar(await api('/api/v1/auth/me')); }
+    catch (e) {
+      if (e.status === 401) { sessionStorage.removeItem(TOKEN_KEY); token = null; await mostrarLogin(); }
       else falla(e);
     }
   });

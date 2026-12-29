@@ -34,6 +34,7 @@ services:
       JWT_SECRET: ${JWT_SECRET:-secreto-solo-para-desarrollo-local}
       ALLOW_DEMO_LOGIN: ${ALLOW_DEMO_LOGIN:-true}
       SKIP_DEMO: ${SKIP_DEMO:-false}
+      DEMO_PASSWORD: ${DEMO_PASSWORD:-}
       ADMIN_CODIGO: ${ADMIN_CODIGO:-}
       ADMIN_PASSWORD: ${ADMIN_PASSWORD:-}
     volumes: [uploads:/data/uploads]

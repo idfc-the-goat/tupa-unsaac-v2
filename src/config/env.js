@@ -40,6 +40,7 @@ const env = {
 };
 env.isProd = env.nodeEnv === 'production';
 env.allowDemoLogin = !env.isProd && bool(process.env.ALLOW_DEMO_LOGIN, true);
+env.showTestAccounts = bool(process.env.SHOW_TEST_ACCOUNTS, !env.isProd);
 
 /** Opciones de conexión mysql2 (compartidas por el pool y el ejecutor de migraciones). */
 env.dbConnection = () => ({

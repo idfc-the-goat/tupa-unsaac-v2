@@ -36,5 +36,8 @@ r.post('/demo', validar(z.object({ rol: z.enum(['SOLICITANTE', 'ADMIN']), codigo
   res.json(await sesion(u, req, 'LOGIN_DEMO'));
 });
 
+/** Lo que la ventana de login necesita saber antes de autenticar. */
+r.get('/config', (_req, res) => res.json({ cuentasPrueba: env.showTestAccounts }));
+
 r.get('/me', autenticar, (req, res) => res.json(usuarios.perfil(req.user)));
 module.exports = r;
