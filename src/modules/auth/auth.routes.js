@@ -19,20 +19,24 @@ const sesion = async (u, req, accion) => {
   return { token: firmar(u), usuario: usuarios.perfil(u) };
 };
 
-r.post('/login', limitador, validar(z.object({ codigo: z.string().min(2), password: z.string().min(4) })), async (req, res, next) => {
-  const u = await usuarios.porCodigo(req.body.codigo.trim());
+require('./cuentas')(r, limitador);
+r.get('/opciones', (_req,res) => res.json({demo:env.allowDemoLogin}));
+r.post('/login', limitador, validar(z.object({ codigo: z.string().trim().min(2).max(120), password: z.string().min(4) })), async (req, res, next) => {
+  const u = await usuarios.porIdentificador(req.body.codigo.trim());
   // la comparación se ejecuta siempre: no se filtra si el usuario existe
   const ok = bcrypt.compareSync(req.body.password, u?.password_hash || '$2a$10$invalidinvalidinvalidinvalidinvalidinvalidinvalidinvali');
-  if (!u || !ok) return next(unauthorized('Código o contraseña incorrectos'));
+  if (!u || !ok) return next(unauthorized('Código, correo o contraseña incorrectos'));
   res.json(await sesion(u, req, 'LOGIN'));
 });
 
-/** Solo desarrollo/demostración (ALLOW_DEMO_LOGIN): entra como estudiante o administrador sin contraseña. */
-r.post('/demo', validar(z.object({ rol: z.enum(['SOLICITANTE', 'ADMIN']), codigo: z.string().optional() })), async (req, res, next) => {
+/** Solo desarrollo/demostración (ALLOW_DEMO_LOGIN): entra como estudiante de ejemplo sin contraseña. */
+r.post('/demo', limitador, validar(z.object({ rol: z.enum(['SOLICITANTE', 'ADMIN']), codigo: z.string().optional() })), async (req, res, next) => {
   if (!env.allowDemoLogin) return next(forbidden('El acceso demo está deshabilitado'));
-  const codigo = req.body.rol === 'ADMIN' ? 'admin' : (req.body.codigo || '231453');
+  const codigo = req.body.codigo || 'DEMO001';
+  if (req.body.rol !== 'SOLICITANTE' || !['DEMO001','DEMO002','DEMO003'].includes(codigo))
+    return next(forbidden('Usa tus credenciales para esta cuenta.'));
   const u = await usuarios.porCodigoORol(codigo, req.body.rol);
-  if (!u) return next(notFound('Cuenta demo inexistente'));
+  if (!u || u.tipo_solicitado || u.id !== Number(codigo.slice(-1)) || u.correo !== codigo.toLowerCase()+'@example.invalid') return next(notFound('Cuenta demo inexistente'));
   res.json(await sesion(u, req, 'LOGIN_DEMO'));
 });
 

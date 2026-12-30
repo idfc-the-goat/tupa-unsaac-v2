@@ -311,7 +311,7 @@
       "fecha": "2026-05-05 17:13",
       "codigoTupa": "SE510073ED",
       "procedimiento": "Constancia de Tercio, Quinto y Décimo Superior",
-      "solicitante": "LLACTAHUAMANI AYALA, ADRIEL ALFREDO (Cód. 231453)",
+      "solicitante": "LLACTAHUAMANI AYALA, ADRIEL ALFREDO (Cód. DEMO001)",
       "sede": "Ciudad Universitaria - Cusco",
       "oficinaOrigen": "UTD - Unidad de Trámite Documentario",
       "oficinaActual": "Decanato de la Facultad (FIEEIM)",
@@ -346,7 +346,7 @@
       "fecha": "2026-02-20 09:30",
       "codigoTupa": "SE5100E38E",
       "procedimiento": "Actualización de Código Ciclo I / Rectificación en Base de Datos Centro de Cómputo",
-      "solicitante": "LLACTAHUAMANI AYALA, ADRIEL ALFREDO (Cód. 231453)",
+      "solicitante": "LLACTAHUAMANI AYALA, ADRIEL ALFREDO (Cód. DEMO001)",
       "sede": "Ciudad Universitaria - Cusco",
       "oficinaOrigen": "UTD - Unidad de Trámite Documentario",
       "oficinaActual": "Dirección de Sistemas de Información / Centro de Cómputo",
@@ -381,7 +381,7 @@
       "fecha": "2026-10-25 10:15",
       "codigoTupa": "PA5100AFC2",
       "procedimiento": "Matrícula en Cursos Dirigidos (Estudiantes por Egresar)",
-      "solicitante": "AYTE NOA, ALVARO ALONSO (Cód. 231454)",
+      "solicitante": "AYTE NOA, ALVARO ALONSO (Cód. DEMO002)",
       "sede": "Ciudad Universitaria - Cusco",
       "oficinaOrigen": "UTD - Unidad de Trámite Documentario",
       "oficinaActual": "Decanato de la Facultad (FIEEIM)",
@@ -442,23 +442,23 @@
     }
   ],
   "estudiantes": {
-    "231453": {
+    "DEMO001": {
       "nombres": "LLACTAHUAMANI AYALA, ADRIEL ALFREDO",
       "facultad": "Facultad de Ingeniería Eléctrica, Electrónica, Informática y Mecánica",
       "escuela": "Ingeniería Informática y de Sistemas",
-      "correo": "231453@unsaac.edu.pe"
+      "correo": "demo001@example.invalid"
     },
-    "231454": {
+    "DEMO002": {
       "nombres": "AYTE NOA, ALVARO ALONSO",
       "facultad": "Facultad de Ingeniería Eléctrica, Electrónica, Informática y Mecánica",
       "escuela": "Ingeniería Informática y de Sistemas",
-      "correo": "231454@unsaac.edu.pe"
+      "correo": "demo002@example.invalid"
     },
-    "231455": {
+    "DEMO003": {
       "nombres": "SUCA HILARES, GABRIEL CALEB",
       "facultad": "Facultad de Ingeniería Eléctrica, Electrónica, Informática y Mecánica",
       "escuela": "Ingeniería Informática y de Sistemas",
-      "correo": "231455@unsaac.edu.pe"
+      "correo": "demo003@example.invalid"
     }
   }
 }

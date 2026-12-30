@@ -34,7 +34,7 @@
     },
     {
       "key": "identificador",
-      "value": "231453"
+      "value": "DEMO001"
     }
   ],
   "item": [
@@ -86,7 +86,7 @@
             },
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"codigo\": \"231453\",\n  \"password\": \"unsaac2026\"\n}"
+              "raw": "{\n  \"codigo\": \"DEMO001\",\n  \"password\": \"unsaac2026\"\n}"
             }
           },
           "event": [
@@ -124,7 +124,7 @@
             },
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"rol\": \"SOLICITANTE\",\n  \"codigo\": \"231453\"\n}"
+              "raw": "{\n  \"rol\": \"SOLICITANTE\",\n  \"codigo\": \"DEMO001\"\n}"
             }
           },
           "event": [

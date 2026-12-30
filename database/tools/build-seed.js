@@ -109,7 +109,7 @@ const E = []; const ER = []; const H = []; let eid = 0; let maxSeq = 0;
 for (const e of P.expedientes) {
   eid++;
   const proc = procs.find((p) => p.code === e.codigoTupa); const obs = e.estado === 'OBSERVADO'; const venc = e.estado === 'PLAZO VENCIDO';
-  const cod = /Cód\. (\d+)/.exec(e.solicitante)[1]; const f = utc(e.fecha);
+  const cod = /Cód\. ([A-Za-z0-9]+)/.exec(e.solicitante)[1]; const f = utc(e.fecha);
   E.push([eid, e.nroExp, f, periodo(f), e.codigoTupa, USR[cod], 1, depPorEtiqueta[e.oficinaOrigen], depPorEtiqueta[e.oficinaActual], e.asunto,
     parseInt(/\((\d+) cursos\)/.exec(e.montoPagado)?.[1] || '1', 10), parseFloat(/[\d.]+/.exec(e.montoPagado)[0]), e.plazoMaxDias, e.calificacion,
     venc ? 'EN EVALUACIÓN' : e.estado, e.stageIndex, e.observacion, obs ? utc(e.historial.at(-1).fecha) : null, venc ? 1 : 0, venc ? 1 : 0]);
@@ -126,7 +126,7 @@ ins('secuencias', ['nombre', 'valor'], [['exp-26', maxSeq]]);
 
 const fechasNotif = { n1: '25/10/2026 16:41', n2: '26/10/2026 09:00', n3: '25/10/2026 11:00' };
 const N = P.notificaciones.map((n) => { const idx = P.expedientes.findIndex((e) => e.nroExp === n.nroExp);
-  return [USR[/Cód\. (\d+)/.exec(P.expedientes[idx].solicitante)[1]], idx + 1, n.tipo, n.titulo, n.mensaje, 0, utc(fechasNotif[n.id])]; });
+  return [USR[/Cód\. ([A-Za-z0-9]+)/.exec(P.expedientes[idx].solicitante)[1]], idx + 1, n.tipo, n.titulo, n.mensaje, 0, utc(fechasNotif[n.id])]; });
 ins('notificaciones', ['usuario_id', 'expediente_id', 'tipo', 'titulo', 'mensaje', 'leido', 'fecha'], N);
 
 out.push("CALL sp_auditar(NULL, 'sistema', 'SEED', 'sistema', NULL, NULL, JSON_OBJECT('nota', 'Carga inicial desde prototipo'));\n");

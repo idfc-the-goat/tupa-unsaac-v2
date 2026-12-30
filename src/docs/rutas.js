@@ -13,9 +13,17 @@ const procBody = { codigo: 'SE5100AB12', pagina: 'Pág. 150', nombre: 'Constanci
 module.exports = [
   // Sistema y sesión
   { m: 'get', p: '/health', tag: 'Sistema', s: 'Estado del servicio y de la base de datos', auth: 'public' },
-  { m: 'post', p: '/auth/login', tag: 'Autenticación', s: 'Inicia sesión y devuelve un JWT', auth: 'public', body: { codigo: '231453', password: 'unsaac2026' } },
-  { m: 'post', p: '/auth/demo', tag: 'Autenticación', s: 'Sesión demo sin contraseña (solo si ALLOW_DEMO_LOGIN=true)', auth: 'public', body: { rol: 'SOLICITANTE', codigo: '231453' } },
+  { m: 'post', p: '/auth/login', tag: 'Autenticación', s: 'Inicia sesión y devuelve un JWT', auth: 'public', body: { codigo: 'DEMO001', password: 'unsaac2026' } },
+  { m: 'post', p: '/auth/demo', tag: 'Autenticación', s: 'Sesión demo sin contraseña (solo si ALLOW_DEMO_LOGIN=true)', auth: 'public', body: { rol: 'SOLICITANTE', codigo: 'DEMO001' } },
   { m: 'get', p: '/auth/me', tag: 'Autenticación', s: 'Perfil de la sesión', auth: 'user' },
+  {"m":"post","p":"/auth/registro","tag":"Autenticación","s":"Crear una cuenta de solicitante","auth":"public","body":{"tipoUsuario":"EXTERNO","nombres":"Ana Pérez","documento":"79000000","correo":"ana@example.org","password":"Prueba1234"}},
+  {"m":"get","p":"/auth/opciones","tag":"Autenticación","s":"Disponibilidad del acceso de demostración","auth":"public"},
+  {"m":"post","p":"/auth/recuperar","tag":"Autenticación","s":"Restablecer con clave de un solo uso","auth":"public","body":{"codigo":"EXT-79000000","recuperacion":"Clave guardada","password":"NuevaClave123"}},
+  {"m":"patch","p":"/auth/perfil","tag":"Autenticación","s":"Actualizar contacto","auth":"user","body":{"correo":"ana@example.org","telefono":"987654321","actual":"Contraseña actual"}},
+  {"m":"post","p":"/auth/seguridad","tag":"Autenticación","s":"Renovar clave de recuperación y opcionalmente cambiar contraseña","auth":"user","body":{"actual":"Contraseña actual","password":"OtraClave123"}},
+  {"m":"post","p":"/auth/vinculo","tag":"Autenticación","s":"Corregir vínculo observado","auth":"SOLICITANTE","body":{"tipoUsuario":"ESTUDIANTE","facultadId":1,"escuelaId":1}},
+  {"m":"get","p":"/auth/revisiones","tag":"Autenticación","s":"Revisar vínculos institucionales","auth":"ADMIN"},
+  {"m":"post","p":"/auth/revisiones/{id}","tag":"Autenticación","s":"Resolver solicitud de vínculo","auth":"ADMIN","body":{"estado":"APROBADO","matriculaVigente":false}},
   // TUPA
   { m: 'get', p: '/procedimientos', tag: 'Procedimientos TUPA', s: 'Catálogo y buscador inteligente (RF-01)', auth: 'public',
     q: [['q', 'Palabras clave (sin tildes)', 'string'], ['seccion', 'PA | SE', 'string'], ['calificacion', 'Automática | SAP | SAN', 'string'], ['tipoUsuario', 'ESTUDIANTE | EGRESADO | DOCENTE | ADMINISTRATIVO | EXTERNO', 'string'], ['gratuito', 'true | false', 'string'], ['dependenciaId', 'Id de dependencia', 'integer'], ['page', 'Página', 'integer'], ['limit', 'Tamaño', 'integer']] },

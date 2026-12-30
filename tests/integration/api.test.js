@@ -4,7 +4,7 @@ const { resetDb } = require('../helpers/db');
 const { pdf, jpeg } = require('../helpers/archivos');
 
 let app; let api; let db;
-const demo = async (rol, codigo) => (await request(app).post('/api/auth/demo').send({ rol, codigo })).body.token;
+const demo = async (rol, codigo) => rol === 'ADMIN' ? (await api.post('/api/v1/auth/login').send({codigo:'admin',password:'unsaac2026'})).body.token : (await request(app).post('/api/auth/demo').send({ rol, codigo })).body.token;
 const login = async (codigo) => (await request(app).post('/api/auth/login').send({ codigo, password: 'unsaac2026' })).body.token;
 const auth = (t) => ({ Authorization: `Bearer ${t}` });
 
@@ -91,31 +91,31 @@ describe('RNF-02 · Catálogos limpios', () => {
 
 describe('Autenticación y autorización', () => {
   test('login correcto/incorrecto', async () => {
-    expect((await api.post('/api/v1/auth/login').send({ codigo: '231453', password: 'mala-clave' })).status).toBe(401);
-    const ok = await api.post('/api/v1/auth/login').send({ codigo: '231453', password: 'unsaac2026' });
+    expect((await api.post('/api/v1/auth/login').send({ codigo: 'DEMO001', password: 'mala-clave' })).status).toBe(401);
+    const ok = await api.post('/api/v1/auth/login').send({ codigo: 'DEMO001', password: 'unsaac2026' });
     expect(ok.status).toBe(200);
     expect(ok.body.usuario.rol).toBe('SOLICITANTE');
-    expect((await api.get('/api/v1/auth/me').set(auth(ok.body.token))).body.codigo).toBe('231453');
+    expect((await api.get('/api/v1/auth/me').set(auth(ok.body.token))).body.codigo).toBe('DEMO001');
   });
   test('exige token válido y respeta roles', async () => {
     expect((await api.get('/api/v1/expedientes')).status).toBe(401);
     expect((await api.get('/api/v1/expedientes').set(auth('token.falso.xx'))).status).toBe(401);
-    const est = await demo('SOLICITANTE', '231453');
+    const est = await demo('SOLICITANTE', 'DEMO001');
     expect((await api.get('/api/v1/bandeja').set(auth(est))).status).toBe(403);
     expect((await api.get('/api/v1/auditoria').set(auth(est))).status).toBe(403);
     expect((await api.get('/api/v1/usuarios').set(auth(est))).status).toBe(403);
   });
   test('RF-02: autocompleta por código o documento (solo datos propios para estudiantes en prod)', async () => {
-    const est = await demo('SOLICITANTE', '231453');
-    expect((await api.get('/api/v1/solicitantes/231453').set(auth(est))).body.nombres).toMatch(/LLACTAHUAMANI/);
-    expect((await api.get('/api/v1/solicitantes/70000001').set(auth(est))).body.codigo).toBe('231453');
+    const est = await demo('SOLICITANTE', 'DEMO001');
+    expect((await api.get('/api/v1/solicitantes/DEMO001').set(auth(est))).body.nombres).toMatch(/LLACTAHUAMANI/);
+    expect((await api.get('/api/v1/solicitantes/70000001').set(auth(est))).body.codigo).toBe('DEMO001');
     expect((await api.get('/api/v1/solicitantes/999999').set(auth(est))).status).toBe(404);
   });
 });
 
 describe('RF-03/04 · Registro guiado con carga por requisito y pago', () => {
   let est;
-  beforeAll(async () => { est = await demo('SOLICITANTE', '231453'); });
+  beforeAll(async () => { est = await demo('SOLICITANTE', 'DEMO001'); });
   const registrar = (campos, archivos = {}) => {
     let r = api.post('/api/v1/expedientes').set(auth(est));
     Object.entries(campos).forEach(([k, v]) => { r = r.field(k, String(v)); });
@@ -199,7 +199,7 @@ describe('RF-03/04 · Registro guiado con carga por requisito y pago', () => {
 
 describe('RF-05/06/07/08 · Tracking, observación, subsanación y bandeja', () => {
   let est; let admin;
-  beforeAll(async () => { est = await demo('SOLICITANTE', '231453'); admin = await demo('ADMIN'); });
+  beforeAll(async () => { est = await demo('SOLICITANTE', 'DEMO001'); admin = await demo('ADMIN'); });
 
   test('RF-05: búsqueda flexible sin conocer el número de expediente', async () => {
     const todos = (await api.get('/api/v1/expedientes').set(auth(est))).body;

@@ -4,7 +4,7 @@ const env = require('../config/env');
 const usuarios = require('../repositories/usuarios.repo');
 const { unauthorized, forbidden } = require('../utils/errors');
 
-const firmar = (u) => jwt.sign({ sub: u.id, rol: u.rol }, env.jwtSecret, { expiresIn: env.jwtExpiresIn });
+const firmar = (u) => jwt.sign({ version:u.version_sesion, sub: u.id, rol: u.rol }, env.jwtSecret, { expiresIn: env.jwtExpiresIn });
 
 /** Exige un JWT válido (Authorization: Bearer ...) y carga req.user desde la BD. */
 async function autenticar(req, _res, next) {
@@ -14,7 +14,7 @@ async function autenticar(req, _res, next) {
   try { p = jwt.verify(h.slice(7), env.jwtSecret); } catch { return next(unauthorized('Sesión inválida o expirada')); }
   try {
     const u = await usuarios.porId(p.sub);
-    if (!u) return next(unauthorized('Usuario inactivo o inexistente'));
+    if (!u || u.version_sesion !== p.version) return next(unauthorized('Usuario inactivo o inexistente'));
     req.user = u;
     next();
   } catch (e) { next(e); }

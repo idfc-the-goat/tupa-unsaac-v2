@@ -329,7 +329,7 @@
           fecha: "2026-05-05 17:13",
           codigoTupa: "SE510073ED",
           procedimiento: "Constancia de Tercio, Quinto y Décimo Superior",
-          solicitante: "LLACTAHUAMANI AYALA, ADRIEL ALFREDO (Cód. 231453)",
+          solicitante: "LLACTAHUAMANI AYALA, ADRIEL ALFREDO (Cód. DEMO001)",
           sede: "Ciudad Universitaria - Cusco",
           oficinaOrigen: "UTD - Unidad de Trámite Documentario",
           oficinaActual: "Decanato de la Facultad (FIEEIM)",
@@ -368,7 +368,7 @@
           codigoTupa: "SE5100E38E",
           procedimiento:
             "Actualización de Código Ciclo I / Rectificación en Base de Datos Centro de Cómputo",
-          solicitante: "LLACTAHUAMANI AYALA, ADRIEL ALFREDO (Cód. 231453)",
+          solicitante: "LLACTAHUAMANI AYALA, ADRIEL ALFREDO (Cód. DEMO001)",
           sede: "Ciudad Universitaria - Cusco",
           oficinaOrigen: "UTD - Unidad de Trámite Documentario",
           oficinaActual:
@@ -408,7 +408,7 @@
           codigoTupa: "PA5100AFC2",
           procedimiento:
             "Matrícula en Cursos Dirigidos (Estudiantes por Egresar)",
-          solicitante: "AYTE NOA, ALVARO ALONSO (Cód. 231454)",
+          solicitante: "AYTE NOA, ALVARO ALONSO (Cód. DEMO002)",
           sede: "Ciudad Universitaria - Cusco",
           oficinaOrigen: "UTD - Unidad de Trámite Documentario",
           oficinaActual: "Decanato de la Facultad (FIEEIM)",
@@ -490,26 +490,26 @@
 
       // Datos de los 3 integrantes para autocompletado rápido
       const TEAM_STUDENTS = {
-        231453: {
+        DEMO001: {
           nombres: "LLACTAHUAMANI AYALA, ADRIEL ALFREDO",
           facultad:
             "Facultad de Ingeniería Eléctrica, Electrónica, Informática y Mecánica",
           escuela: "Ingeniería Informática y de Sistemas",
-          correo: "231453@unsaac.edu.pe",
+          correo: "demo001@example.invalid",
         },
-        231454: {
+        DEMO002: {
           nombres: "AYTE NOA, ALVARO ALONSO",
           facultad:
             "Facultad de Ingeniería Eléctrica, Electrónica, Informática y Mecánica",
           escuela: "Ingeniería Informática y de Sistemas",
-          correo: "231454@unsaac.edu.pe",
+          correo: "demo002@example.invalid",
         },
-        231455: {
+        DEMO003: {
           nombres: "SUCA HILARES, GABRIEL CALEB",
           facultad:
             "Facultad de Ingeniería Eléctrica, Electrónica, Informática y Mecánica",
           escuela: "Ingeniería Informática y de Sistemas",
-          correo: "231455@unsaac.edu.pe",
+          correo: "demo003@example.invalid",
         },
       };
 
@@ -808,13 +808,13 @@
           btn.addEventListener("click", () => {
             const rId = btn.dataset.reqid;
             const rType = btn.dataset.reqtype;
-            let sampleFile = "Requisito_Validado_231453.pdf";
+            let sampleFile = "Requisito_Validado_DEMO001.pdf";
             if (rType === "fut")
               sampleFile = "FUT_Solicitud_Rector_Autogenerada.pdf";
             if (rType === "internal")
               sampleFile = "Verificado_Centro_Computo_UNSAAC_OK";
             if (rType === "photo")
-              sampleFile = "231453.jpg (240x288px, 300dpi, 38KB - OK)";
+              sampleFile = "DEMO001.jpg (240x288px, 300dpi, 38KB - OK)";
             if (rType === "payment")
               sampleFile =
                 document.getElementById("regReciboNro").value ||
@@ -943,7 +943,7 @@
         const exp =
           expedientes.find((e) => e.nroExp === nroExp) || expedientes[0];
         const container = document.getElementById("timelineDetailCard");
-        if (!exp) return;
+        if (!exp) { container.textContent = "Todavía no tienes expedientes."; return; }
 
         const stages = [
           { title: "1. Registrado", sub: "Requisitos TUPA validados" },
@@ -1057,7 +1057,7 @@
           </div>
           <div class="flex items-center gap-2 shrink-0">
             ${n.tipo === "OBSERVACION" ? `<button type="button" data-subexp="${n.nroExp}" class="notif-sub-btn px-3 py-1.5 rounded-lg bg-amber-500 text-slate-950 text-xs font-bold hover:bg-amber-400">Subsanar Archivo</button>` : ""}
-            <button type="button" data-viewexp="${n.nroExp}" class="notif-track-btn px-3 py-1.5 rounded-lg bg-slate-800 text-white text-xs font-semibold hover:bg-slate-700">Ver Expediente</button>
+            <button type="button" data-viewexp="${n.nroExp}" ${n.nroExp ? "" : "hidden"} class="notif-track-btn px-3 py-1.5 rounded-lg bg-slate-800 text-white text-xs font-semibold hover:bg-slate-700">Ver Expediente</button>
           </div>
         </div>
       `,
@@ -1341,43 +1341,6 @@
           });
 
         // Cambio de rol Solicitante / Oficina
-        document
-          .getElementById("roleStudentBtn")
-          .addEventListener("click", () => {
-            currentRole = "student";
-            document.getElementById("roleStudentBtn").className =
-              "px-2.5 py-1 rounded-md font-semibold transition bg-white text-rose-950 shadow-sm";
-            document.getElementById("roleAdminBtn").className =
-              "px-2.5 py-1 rounded-md font-semibold transition text-rose-100 hover:text-white";
-            document.getElementById("activeUserName").textContent =
-              "Adriel A. Llactahuamani";
-            document.getElementById("activeUserRole").textContent =
-              "Estudiante · Cód. 231453 (EP IIS)";
-            document.getElementById("activeUserInitials").textContent = "AL";
-            switchView("catalogo");
-            showToast("Modo Solicitante (Estudiante UNSAAC) activado.", "🎓");
-          });
-
-        document
-          .getElementById("roleAdminBtn")
-          .addEventListener("click", () => {
-            currentRole = "admin";
-            document.getElementById("roleAdminBtn").className =
-              "px-2.5 py-1 rounded-md font-semibold transition bg-white text-rose-950 shadow-sm";
-            document.getElementById("roleStudentBtn").className =
-              "px-2.5 py-1 rounded-md font-semibold transition text-rose-100 hover:text-white";
-            document.getElementById("activeUserName").textContent =
-              "Mesa de Partes UTD / Decanato";
-            document.getElementById("activeUserRole").textContent =
-              "Operador Administrativo UNSAAC";
-            document.getElementById("activeUserInitials").textContent = "UT";
-            switchView("admin");
-            showToast(
-              "Modo Operador Administrativo (UTD / Decanato) activado.",
-              "🏛️",
-            );
-          });
-
         // Selector de Sede en barra lateral
         document
           .getElementById("sedeGlobalSelect")

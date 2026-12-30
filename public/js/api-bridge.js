@@ -21,6 +21,7 @@
     if (form) body = form;
     const res = await fetch(path, { method, headers, body });
     const data = res.headers.get('content-type')?.includes('json') ? await res.json() : null;
+    if (res.status === 401 && token && !path.endsWith('/login')) Cuentas.salir();
     if (!res.ok) {
       const e = new Error(data?.error?.mensaje || `Error ${res.status}`);
       e.status = res.status; e.detalles = data?.error?.detalles; throw e;
@@ -41,21 +42,7 @@
   }
 
   /* ------------------------------ sesión ------------------------------ */
-  async function iniciarSesion(r) {
-    try {
-      const s = await api('/api/v1/auth/demo', { method: 'POST', json: { rol: r } });
-      token = s.token; rol = s.usuario.rol; sessionStorage.setItem(TOKEN_KEY, token);
-    } catch (e) {
-      // Producción: el acceso demo está deshabilitado -> credenciales reales
-      const codigo = prompt('Código universitario o usuario:');
-      const password = codigo && prompt('Contraseña:');
-      if (!password) throw e;
-      const s = await api('/api/v1/auth/login', { method: 'POST', json: { codigo, password } });
-      token = s.token; rol = s.usuario.rol; sessionStorage.setItem(TOKEN_KEY, token);
-    }
-  }
-
-  /* ------------------------------ carga de datos ------------------------------ */
+  let usuario;
   const mapProc = (p) => ({
     code: p.codigo, section: p.seccion, page: p.pagina, name: p.nombre, desc: p.descripcion,
     feeType: p.tipoTasa, baseFee: p.tasaBase, unitLabel: p.etiquetaTasa, plazoDays: p.plazoDias,
@@ -66,9 +53,17 @@
 
   async function cargarDatos() {
     const cat = await api('/api/v1/procedimientos');
+    if(usuario?.rol==='SOLICITANTE'){
+      const aplica = p => Number(p.tiposUsuario.includes(usuario.tipoUsuario));
+      cat.items.sort((a,b)=>aplica(b)-aplica(a));
+    }
     TUPA_PROCEDURES.splice(0, TUPA_PROCEDURES.length, ...cat.items.map(mapProc));
     if (!TUPA_PROCEDURES.some((p) => p.code === selectedProcCode)) selectedProcCode = TUPA_PROCEDURES[0].code;
 
+    if (!usuario) {
+      expedientes = []; notificaciones = [];
+      populateProcSelect(); renderCatalogo(); updateNotifBadges(); return;
+    }
     if (rol === 'SOLICITANTE') {
       const lista = (await api('/api/v1/expedientes?limit=200')).items;
       const dets = await Promise.all(lista.map((e) => api(`/api/v1/expedientes/${e.nroExp}`)));
@@ -80,7 +75,9 @@
     notificaciones = n.items;
     if (!expedientes.some((e) => e.nroExp === selectedTimelineExp)) selectedTimelineExp = expedientes[0]?.nroExp;
 
+    $('sideExpCount').textContent = expedientes.length;
     populateProcSelect(); renderCatalogo(); updateNotifBadges(); switchView(currentView);
+    Cuentas.personalizar(usuario,cat.items);
   }
   async function refrescar() { try { await cargarDatos(); } catch (e) { falla(e); } }
 
@@ -182,13 +179,6 @@
   document.addEventListener('change', (e) => { if (e.target.id === 'regProcSelect') Object.keys(bridgeFiles).forEach((k) => delete bridgeFiles[k]); });
   document.addEventListener('click', (e) => { if (e.target.closest('.start-proc-btn')) Object.keys(bridgeFiles).forEach((k) => delete bridgeFiles[k]); });
 
-  // Cambio de rol Solicitante / Operador: el original actualiza la UI; aquí se cambia la sesión
-  document.addEventListener('click', async (e) => {
-    const b = e.target.closest('#roleStudentBtn, #roleAdminBtn');
-    if (!b) return;
-    try { await iniciarSesion(b.id === 'roleAdminBtn' ? 'ADMIN' : 'SOLICITANTE'); await cargarDatos(); } catch (err) { falla(err); }
-  });
-
   // Botón "Cargo QR": se añade al detalle del timeline sin tocar su render
   new MutationObserver(() => {
     const card = $('timelineDetailCard');
@@ -211,11 +201,12 @@
   /* ------------------------------ arranque ------------------------------ */
   window.addEventListener('DOMContentLoaded', async () => {
     try {
-      if (!token) await iniciarSesion('SOLICITANTE');
-      else { rol = (await api('/api/v1/auth/me')).rol; }
+      usuario = await Cuentas.iniciar(api, token);
+      rol = usuario?.rol;
+      if (usuario && rol !== 'SOLICITANTE') currentView = 'admin';
       await cargarDatos();
     } catch (e) {
-      if (e.status === 401) { sessionStorage.removeItem(TOKEN_KEY); token = null; try { await iniciarSesion('SOLICITANTE'); await cargarDatos(); } catch (e2) { falla(e2); } }
+      if (e.status === 401) Cuentas.salir();
       else falla(e);
     }
   });

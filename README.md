@@ -18,7 +18,7 @@ npm run migrate                   # crea la base, funciones, procedimientos, tri
 npm run build                     # Tailwind compilado + Chart.js local (ya incluido en el zip)
 npm start                         # http://localhost:3000
 ```
-Cuentas de demostración (contraseña `unsaac2026`): estudiantes `231453`, `231454`, `231455`; operadores `utd01`, `decano.fieeim`, `cc01`, `drsa01`; administrador `admin`. En el sitio, los botones *Vista Solicitante / Vista Oficina* inician sesión solos (solo si `ALLOW_DEMO_LOGIN=true`).
+Cuentas de demostración (contraseña `unsaac2026`): estudiantes `DEMO001`, `DEMO002`, `DEMO003`; operadores `utd01`, `decano.fieeim`, `cc01`, `drsa01`; administrador `admin`. En el sitio, los botones *Vista Solicitante / Vista Oficina* inician sesión solos (solo si `ALLOW_DEMO_LOGIN=true`).
 
 ## Scripts
 | Comando | Qué hace |

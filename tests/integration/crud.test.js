@@ -4,14 +4,14 @@ const { resetDb } = require('../helpers/db');
 
 let app; let api; let db; let admin; let est;
 const auth = (t) => ({ Authorization: `Bearer ${t}` });
-const demo = async (rol, codigo) => (await api.post('/api/v1/auth/demo').send({ rol, codigo })).body.token;
+const demo = async (rol, codigo) => rol === 'ADMIN' ? (await api.post('/api/v1/auth/login').send({codigo:'admin',password:'unsaac2026'})).body.token : (await api.post('/api/v1/auth/demo').send({ rol, codigo })).body.token;
 
 beforeAll(async () => {
   await resetDb();
   db = require('../../src/db/pool');
   app = require('../../src/app').crearApp();
   api = request(app);
-  admin = await demo('ADMIN'); est = await demo('SOLICITANTE', '231453');
+  admin = await demo('ADMIN'); est = await demo('SOLICITANTE', 'DEMO001');
 });
 afterAll(async () => { await db.cerrar(); });
 
@@ -98,7 +98,7 @@ describe('CRUD de usuarios', () => {
     const { password, ...sinClave } = nuevo;
     expect((await api.post('/api/v1/usuarios').set(auth(admin)).send({ ...sinClave, codigo: '240002' })).status).toBe(400);
     expect((await api.post('/api/v1/usuarios').set(auth(admin)).send({ ...nuevo, codigo: '240003', rol: 'OPERADOR' })).status).toBe(400);
-    expect((await api.post('/api/v1/usuarios').set(auth(admin)).send({ ...nuevo, codigo: '231453' })).status).toBe(409);
+    expect((await api.post('/api/v1/usuarios').set(auth(admin)).send({ ...nuevo, tipoUsuario:'EXTERNO', codigo: 'DEMO001', documento:'78123456', correo:'otra@example.com' })).status).toBe(409);
     expect((await api.get('/api/v1/usuarios/9999').set(auth(admin))).status).toBe(404);
     expect((await api.get('/api/v1/usuarios?limit=3').set(auth(admin))).body.items).toHaveLength(3);
   });

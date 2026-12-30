@@ -73,11 +73,11 @@ r.get('/periodos-academicos', async (_req, res) => res.json(await cat.periodos()
 
 /**
  * RF-02: autocompletado por código universitario o documento. Privacidad: el estudiante solo resuelve SUS datos;
- * el personal puede consultar a cualquiera (y en modo demo los estudiantes semilla).
+ * el personal puede consultar a cualquiera.
  */
 r.get('/solicitantes/:identificador', autenticar, async (req, res, next) => {
   const u = await usuarios.solicitantePorIdentificador(String(req.params.identificador).trim());
-  const permitido = u && (esPersonal(req.user) || u.id === req.user.id || env.allowDemoLogin);
+  const permitido = u && (esPersonal(req.user) || u.id === req.user.id);
   if (!permitido) return next(notFound('No se encontró un solicitante con ese código o documento'));
   res.json({ id: u.id, codigo: u.codigo, documento: u.documento, nombres: u.nombres, correo: u.correo, telefono: u.telefono, tipoUsuario: u.tipo_usuario, facultad: u.facultad, escuela: u.escuela });
 });

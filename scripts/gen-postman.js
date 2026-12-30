@@ -19,7 +19,7 @@ const item = (r) => {
 const col = {
   info: { name: 'PLADDES v3.0 — API TUPA UNSAAC', schema: 'https://schema.getpostman.com/json/collection/v2.1.0/collection.json' },
   variable: [{ key: 'baseUrl', value: 'http://localhost:3000/api/v1' }, { key: 'token', value: '' }, { key: 'nro', value: '26089104' }, { key: 'codigo', value: 'SE510073ED' },
-    { key: 'clave', value: 'r2' }, { key: 'id', value: '1' }, { key: 'fecha', value: '2026-12-31' }, { key: 'identificador', value: '231453' }],
+    { key: 'clave', value: 'r2' }, { key: 'id', value: '1' }, { key: 'fecha', value: '2026-12-31' }, { key: 'identificador', value: 'DEMO001' }],
   item: tags.map((t) => ({ name: t, item: rutas.filter((r) => r.tag === t).map(item) })),
 };
 fs.writeFileSync(path.join(__dirname, '..', 'docs', 'postman_collection.json'), JSON.stringify(col, null, 2));

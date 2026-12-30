@@ -3,9 +3,9 @@
 SET NAMES utf8mb4;
 
 INSERT INTO usuarios (id, codigo, tipo_documento_id, documento, nombres, correo, rol_id, tipo_usuario, facultad_id, escuela_id, dependencia_id, matricula_vigente, password_hash) VALUES
-  (1, '231453', 1, '70000001', 'LLACTAHUAMANI AYALA, ADRIEL ALFREDO', '231453@unsaac.edu.pe', 1, 'ESTUDIANTE', 1, 1, NULL, 1, '$2b$10$aNhsUbLFZfXRpxFJw/uncOuOMw049qD/PovLygbm2GyXzpsfIpFk6'),
-  (2, '231454', 1, '70000002', 'AYTE NOA, ALVARO ALONSO', '231454@unsaac.edu.pe', 1, 'ESTUDIANTE', 1, 1, NULL, 1, '$2b$10$aNhsUbLFZfXRpxFJw/uncOuOMw049qD/PovLygbm2GyXzpsfIpFk6'),
-  (3, '231455', 1, '70000003', 'SUCA HILARES, GABRIEL CALEB', '231455@unsaac.edu.pe', 1, 'ESTUDIANTE', 1, 1, NULL, 1, '$2b$10$aNhsUbLFZfXRpxFJw/uncOuOMw049qD/PovLygbm2GyXzpsfIpFk6'),
+  (1, 'DEMO001', 1, '70000001', 'LLACTAHUAMANI AYALA, ADRIEL ALFREDO', 'demo001@example.invalid', 1, 'ESTUDIANTE', 1, 1, NULL, 1, '$2b$10$aNhsUbLFZfXRpxFJw/uncOuOMw049qD/PovLygbm2GyXzpsfIpFk6'),
+  (2, 'DEMO002', 1, '70000002', 'AYTE NOA, ALVARO ALONSO', 'demo002@example.invalid', 1, 'ESTUDIANTE', 1, 1, NULL, 1, '$2b$10$aNhsUbLFZfXRpxFJw/uncOuOMw049qD/PovLygbm2GyXzpsfIpFk6'),
+  (3, 'DEMO003', 1, '70000003', 'SUCA HILARES, GABRIEL CALEB', 'demo003@example.invalid', 1, 'ESTUDIANTE', 1, 1, NULL, 1, '$2b$10$aNhsUbLFZfXRpxFJw/uncOuOMw049qD/PovLygbm2GyXzpsfIpFk6'),
   (4, 'utd01', 1, NULL, 'Mesa de Partes UTD', 'utd@unsaac.edu.pe', 2, 'ADMINISTRATIVO', NULL, NULL, 1, 0, '$2b$10$aNhsUbLFZfXRpxFJw/uncOuOMw049qD/PovLygbm2GyXzpsfIpFk6'),
   (5, 'decano.fieeim', 1, NULL, 'Decanato FIEEIM', 'decanato.fieeim@unsaac.edu.pe', 2, 'ADMINISTRATIVO', NULL, NULL, 2, 0, '$2b$10$aNhsUbLFZfXRpxFJw/uncOuOMw049qD/PovLygbm2GyXzpsfIpFk6'),
   (6, 'cc01', 1, NULL, 'Centro de Cómputo', 'computo@unsaac.edu.pe', 2, 'ADMINISTRATIVO', NULL, NULL, 7, 0, '$2b$10$aNhsUbLFZfXRpxFJw/uncOuOMw049qD/PovLygbm2GyXzpsfIpFk6'),

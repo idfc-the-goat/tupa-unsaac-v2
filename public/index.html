@@ -56,6 +56,7 @@
         border-radius: 9999px;
       }
     </style>
+    <link rel="stylesheet" href="/css/cuentas.css">
   </head>
   <body class="min-h-screen flex flex-col">
     <a href="#contenido" class="skip-link">Saltar al contenido</a>
@@ -97,7 +98,7 @@
               >
               <span
                 class="text-[11px] font-bold uppercase px-2 py-0.5 rounded-full bg-amber-400/20 text-amber-200 border border-amber-300/30"
-                >Prototipo v3.0</span
+                id="marcaPrototipo">Prototipo v3.0</span
               >
             </div>
             <p class="text-xs text-rose-100/90 hidden sm:block">
@@ -107,26 +108,9 @@
           </div>
         </div>
 
-        <!-- ROLE SWITCHER & ACTIONS -->
-        <div class="flex items-center gap-2 sm:gap-3 flex-wrap">
-          <div
-            class="bg-black/25 p-1 rounded-lg flex items-center text-xs border border-white/15"
-          >
-            <button
-              id="roleStudentBtn"
-              type="button"
-              class="px-2.5 py-1 rounded-md font-semibold transition bg-white text-rose-950 shadow-sm"
-            >
-              Vista Solicitante
-            </button>
-            <button
-              id="roleAdminBtn"
-              type="button"
-              class="px-2.5 py-1 rounded-md font-semibold transition text-rose-100 hover:text-white"
-            >
-              Vista Oficina (UTD/Decanato)
-            </button>
-          </div>
+        <div id="cuentaBar"></div>
+        <div id="accionesCuenta" class="flex items-center gap-2 sm:gap-3 flex-wrap">
+
 
           <button
             id="btnCompareChanges"
@@ -168,16 +152,10 @@
             <div
               class="w-8 h-8 rounded-full bg-amber-400/20 border border-amber-300/40 flex items-center justify-center font-bold text-xs text-amber-200"
               id="activeUserInitials"
-            >
-              AL
-            </div>
+            ></div>
             <div class="text-left leading-tight">
-              <div id="activeUserName" class="text-xs font-semibold">
-                Adriel A. Llactahuamani
-              </div>
-              <div id="activeUserRole" class="text-[10px] text-rose-200">
-                Estudiante · Cód. 231453 (EP IIS)
-              </div>
+              <div id="activeUserName" class="text-xs font-semibold"></div>
+              <div id="activeUserRole" class="text-[10px] text-rose-200"></div>
             </div>
           </div>
         </div>
@@ -204,7 +182,7 @@
                 Navegación TUPA
               </p>
               <p class="text-xs text-slate-600 font-medium mt-0.5">
-                107 Procedimientos Oficiales
+                Catálogo de procedimientos
               </p>
             </div>
             <img
@@ -398,6 +376,7 @@
         <!-- ================================================================= -->
         <!-- VISTA 1: CATÁLOGO INTERACTIVO DEL TUPA Y CALCULADORA DE TASAS     -->
         <!-- ================================================================= -->
+        <div id="cuentaPanel"></div>
         <section id="view-catalogo" class="view-panel space-y-4">
           <div
             class="bg-white rounded-xl shadow-sm border border-slate-200 p-5"
@@ -462,7 +441,7 @@
                   id="tupaSectionFilter"
                   class="w-full text-xs border border-slate-300 rounded-lg px-3 py-2 bg-white"
                 >
-                  <option value="ALL">Todas las secciones (107 ítems)</option>
+                  <option value="ALL">Todas las secciones</option>
                   <option value="PA">
                     Sección 1: Procedimientos Administrativos (PA)
                   </option>
@@ -599,33 +578,33 @@
                   <strong>Autocompletado Institucional:</strong> Prueba buscar
                   los códigos de los integrantes del equipo (<code
                     class="font-bold"
-                    >231453</code
+                    >DEMO001</code
                   >
-                  Adriel, <code class="font-bold">231454</code> Alvaro,
-                  <code class="font-bold">231455</code> Gabriel) para precargar
+                  Adriel, <code class="font-bold">DEMO002</code> Alvaro,
+                  <code class="font-bold">DEMO003</code> Gabriel) para precargar
                   sus datos reales sin errores.
                 </div>
                 <div class="flex gap-1.5 shrink-0">
                   <button
                     type="button"
-                    data-fillcode="231453"
+                    data-fillcode="DEMO001"
                     class="quick-fill-btn px-2.5 py-1 rounded bg-white border border-amber-300 text-xs font-semibold text-amber-900 hover:bg-amber-100"
                   >
-                    Adriel (231453)
+                    Adriel (DEMO001)
                   </button>
                   <button
                     type="button"
-                    data-fillcode="231454"
+                    data-fillcode="DEMO002"
                     class="quick-fill-btn px-2.5 py-1 rounded bg-white border border-amber-300 text-xs font-semibold text-amber-900 hover:bg-amber-100"
                   >
-                    Alvaro (231454)
+                    Alvaro (DEMO002)
                   </button>
                   <button
                     type="button"
-                    data-fillcode="231455"
+                    data-fillcode="DEMO003"
                     class="quick-fill-btn px-2.5 py-1 rounded bg-white border border-amber-300 text-xs font-semibold text-amber-900 hover:bg-amber-100"
                   >
-                    Gabriel (231455)
+                    Gabriel (DEMO003)
                   </button>
                 </div>
               </div>
@@ -669,7 +648,7 @@
                     <input
                       id="regCodigoInput"
                       type="text"
-                      value="231453"
+                      value="DEMO001"
                       class="w-full text-xs border border-slate-300 rounded-lg px-3 py-2 font-semibold"
                     />
                     <button
@@ -810,7 +789,7 @@
                   <input
                     id="regCorreoInput"
                     type="email"
-                    value="231453@unsaac.edu.pe"
+                    value="demo001@example.invalid"
                     class="w-full text-xs border border-slate-300 rounded-lg px-3 py-2"
                   />
                 </div>
@@ -1616,7 +1595,7 @@ Habiendo transcurrido en exceso el plazo legal de 3 días hábiles establecido e
           <input
             id="subModalFileInput"
             type="text"
-            value="Documento_Subsanado_Firmado_231453.pdf (Validado - 420 KB)"
+            value="Selecciona tu documento corregido al confirmar"
             class="w-full border border-slate-300 rounded-lg px-3 py-2 font-medium bg-slate-50"
           />
           <label
@@ -1905,6 +1884,7 @@ Adjunto el documento corregido y legible conforme a los requisitos del TUPA UNSA
     </div>
 
     <script src="/js/app.js" defer></script>
+    <script src="/js/cuentas.js" defer></script>
     <script src="/js/api-bridge.js" defer></script>
   </body>
 </html>
