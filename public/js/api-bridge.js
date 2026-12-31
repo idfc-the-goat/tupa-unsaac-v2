@@ -53,6 +53,8 @@
 
   async function cargarDatos() {
     const cat = await api('/api/v1/procedimientos');
+    const badge = document.querySelector("[data-view=catalogo] > span:last-child");
+    if (badge) badge.textContent = cat.total ?? cat.items.length;
     if(usuario?.rol==='SOLICITANTE'){
       const aplica = p => Number(p.tiposUsuario.includes(usuario.tipoUsuario));
       cat.items.sort((a,b)=>aplica(b)-aplica(a));
